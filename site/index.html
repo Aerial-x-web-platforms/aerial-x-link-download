@@ -280,12 +280,24 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
  const search=document.getElementById('chipset-search'),groups=document.getElementById('cpu-groups'),status=document.getElementById('cpu-results');
  if(search&&groups){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let shown=0;groups.querySelectorAll('.cpu-band').forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});if(status)status.textContent=q?(shown+' manufacturer group(s) match your search.'):'';});}
  const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('#release-nav a')];if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>io.observe(s));}
- document.querySelectorAll('.tech-details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const body=d.querySelector('.detail-body');if(!body||matchMedia('(prefers-reduced-motion: reduce)').matches)return;body.animate([{opacity:.6,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.22,.68,.2,1)'});}));
+
 })();
 </script>
 <script type="module">
-try{const {animate,inView,stagger}=await import('https://cdn.jsdelivr.net/npm/motion@14.11.1/+esm');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const hero=document.querySelector('.hero');if(hero)animate(hero.querySelectorAll('.kicker,h1,.intro,.hero-side'),{opacity:[.78,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)});inView('.release-windows',(el)=>animate(el.querySelectorAll('.release-window'),{opacity:[.82,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)}));inView('.quick-summary',(el)=>animate(el.querySelectorAll('.quick-item'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.06)}));inView('.release',(el)=>animate(el.querySelectorAll('.release-main,.release-aside'),{opacity:[.82,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.09)}));inView('.capabilities',(el)=>animate(el.querySelectorAll('.cap'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.045)}));}}
-catch(error){/* Motion is optional; release information remains visible. */}
+try{
+ const {animate,inView,stagger}=await import('https://cdn.jsdelivr.net/npm/motion@14.11.1/+esm');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const hero=document.querySelector('.hero');if(hero)animate(hero.querySelectorAll('.kicker,h1,.intro,.hero-side'),{opacity:[.78,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)});
+  inView('.release-windows',(el)=>animate(el.querySelectorAll('.release-window'),{opacity:[.82,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)}));
+  inView('.quick-summary',(el)=>animate(el.querySelectorAll('.quick-item'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.06)}));
+  inView('.release',(el)=>animate(el.querySelectorAll('.release-main,.release-aside'),{opacity:[.82,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.09)}));
+  inView('.capabilities',(el)=>animate(el.querySelectorAll('.cap'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.045)}));
+  inView('.steps',(el)=>animate(el.querySelectorAll('.step'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.06)}));
+  const nav=document.getElementById('release-nav'),toggle=document.getElementById('menu-toggle');if(nav&&toggle)toggle.addEventListener('click',()=>{if(toggle.getAttribute('aria-expanded')==='true'){animate(nav,{opacity:[0,1],y:[-8,0]},{duration:.28,ease:'easeOut'});animate(nav.querySelectorAll('a'),{opacity:[0,1],x:[-8,0]},{duration:.28,ease:'easeOut',delay:stagger(.035)});}});
+  document.querySelectorAll('.tech-details').forEach(details=>{const summary=details.querySelector(':scope > summary'),body=details.querySelector('.detail-body');if(!summary||!body)return;summary.addEventListener('click',event=>{event.preventDefault();if(details.open){const height=body.getBoundingClientRect().height;animate(body,{height:[height,0],opacity:[1,0]},{duration:.3,ease:'easeIn'}).finished.then(()=>{details.open=false;body.style.height='';body.style.overflow='';});}else{details.open=true;body.style.height='0px';body.style.overflow='hidden';const height=body.scrollHeight;animate(body,{height:[0,height],opacity:[0,1]},{duration:.42,ease:'easeOut'}).finished.then(()=>{body.style.height='auto';body.style.overflow='';});animate(body.querySelectorAll('.spec,.small,.validation-note,.section-tag'),{opacity:[.7,1],y:[6,0]},{duration:.3,ease:'easeOut',delay:stagger(.025)});}});});
+  const search=document.getElementById('chipset-search'),groups=document.getElementById('cpu-groups');if(search&&groups)search.addEventListener('input',()=>{const visible=[...groups.querySelectorAll('.cpu-band')].filter(x=>!x.hidden);animate(visible,{opacity:[.72,1],y:[5,0]},{duration:.25,ease:'easeOut',delay:stagger(.025)});});
+ }
+}catch(error){/* Motion is optional; native disclosure and all content remain available. */}
 </script>
 </body>
 </html>
