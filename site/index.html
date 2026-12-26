@@ -56,7 +56,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
 @media(max-width:760px){.window-heading{display:block}.window-heading p{margin-top:8px}.release-window{flex-basis:82vw}.quick-summary{grid-template-columns:1fr 1fr}.quick-item:first-child{grid-column:1/-1}.glass-section{padding:18px}}
 @media(max-width:390px){.quick-summary{grid-template-columns:1fr}.quick-item:first-child{grid-column:auto}.release-window{flex-basis:86vw}}
 @media(prefers-reduced-motion:reduce){.release-window,.rail-arrow,.tech-details>summary:after{transition:none!important}}
-</style>
+html{scroll-snap-type:y mandatory;scroll-padding-top:var(--nav,70px);scroll-behavior:smooth}body{overflow-x:hidden}main>section{scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - 70px);padding:clamp(24px,4vh,56px) 0;display:flex;flex-direction:column;justify-content:center}main>section#compatibility{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain}main>section#compatibility .release-window-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:12px}main>section#compatibility .release-window{min-width:0}.ax-release-controls{position:fixed;z-index:50;bottom:0;left:0;right:0;min-height:64px;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#090708ed;border-top:1px solid #ffffff25;backdrop-filter:blur(16px)}.ax-release-controls button{min-width:46px;min-height:44px;border:1px solid #ffffff35;background:#ffffff08;color:white;border-radius:6px;cursor:pointer}.ax-release-controls button:disabled{opacity:.35}.ax-release-progress{display:flex;gap:4px;flex:1}.ax-release-progress button{min-width:0;min-height:6px;height:6px;flex:1;padding:0;border:0;background:#ffffff2b}.ax-release-progress button[aria-current=step]{background:linear-gradient(90deg,#a72b1d,#e46a5d)}.ax-release-label{min-width:100px;color:#d7c0b9;font-size:.68rem}.ax-release-count{font-size:.7rem;white-space:nowrap}.ax-release-reading{position:fixed;right:16px;bottom:76px;z-index:49;min-height:44px;padding:0 12px;border:1px solid #ffffff35;border-radius:999px;background:#171012;color:white;cursor:pointer;font-size:.7rem}body.ax-release-reading{scroll-snap-type:none}body.ax-release-reading main>section{min-height:0;scroll-snap-align:none;padding:64px 0}body.ax-release-reading .ax-release-controls{display:none}body.ax-release-reading .ax-release-reading{bottom:12px}.cpu-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.cpu-filter button{min-height:42px;padding:0 12px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff08;color:white;cursor:pointer}.cpu-filter button[aria-pressed=true]{background:#a72b1d55;border-color:#e46a5d}@media(max-width:900px){main>section#compatibility .release-window-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){html{scroll-snap-type:y proximity}main>section{min-height:calc(100svh - 130px);padding:22px 0}main>section#compatibility{overflow-y:auto}.ax-release-controls{gap:6px;padding:7px 8px}.ax-release-label{display:none}.ax-release-count{min-width:42px;text-align:center}.ax-release-reading{right:9px;bottom:72px}main>section#compatibility .release-window-rail{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main>section{scroll-snap-stop:normal}}</style>
 </head>
 <body>
   <a class="skip" href="#release">Skip to release information</a>
@@ -284,21 +284,6 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
 
 })();
 </script>
-<script type="module">
-try{
- const {animate,inView,stagger}=await import('https://cdn.jsdelivr.net/npm/motion@14.11.1/+esm');
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const hero=document.querySelector('.hero');if(hero)animate(hero.querySelectorAll('.kicker,h1,.intro,.hero-side'),{opacity:[.78,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)});
-  inView('.release-windows',(el)=>animate(el.querySelectorAll('.release-window'),{opacity:[.82,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)}));
-  inView('.quick-summary',(el)=>animate(el.querySelectorAll('.quick-item'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.06)}));
-  inView('.release',(el)=>animate(el.querySelectorAll('.release-main,.release-aside'),{opacity:[.82,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.09)}));
-  inView('.capabilities',(el)=>animate(el.querySelectorAll('.cap'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.045)}));
-  inView('.steps',(el)=>animate(el.querySelectorAll('.step'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.06)}));
-  const nav=document.getElementById('release-nav'),toggle=document.getElementById('menu-toggle');if(nav&&toggle)toggle.addEventListener('click',()=>{if(toggle.getAttribute('aria-expanded')==='true'){animate(nav,{opacity:[0,1],y:[-8,0]},{duration:.28,ease:'easeOut'});animate(nav.querySelectorAll('a'),{opacity:[0,1],x:[-8,0]},{duration:.28,ease:'easeOut',delay:stagger(.035)});}});
-  document.querySelectorAll('.tech-details').forEach(details=>{const summary=details.querySelector(':scope > summary'),body=details.querySelector('.detail-body');if(!summary||!body)return;summary.addEventListener('click',event=>{event.preventDefault();if(details.open){const height=body.getBoundingClientRect().height;animate(body,{height:[height,0],opacity:[1,0]},{duration:.3,ease:'easeIn'}).finished.then(()=>{details.open=false;body.style.height='';body.style.overflow='';});}else{details.open=true;body.style.height='0px';body.style.overflow='hidden';const height=body.scrollHeight;animate(body,{height:[0,height],opacity:[0,1]},{duration:.42,ease:'easeOut'}).finished.then(()=>{body.style.height='auto';body.style.overflow='';});animate(body.querySelectorAll('.spec,.small,.validation-note,.section-tag'),{opacity:[.7,1],y:[6,0]},{duration:.3,ease:'easeOut',delay:stagger(.025)});}});});
-  const search=document.getElementById('chipset-search'),groups=document.getElementById('cpu-groups');if(search&&groups)search.addEventListener('input',()=>{const visible=[...groups.querySelectorAll('.cpu-band')].filter(x=>!x.hidden);animate(visible,{opacity:[.72,1],y:[5,0]},{duration:.25,ease:'easeOut',delay:stagger(.025)});});
- }
-}catch(error){/* Motion is optional; native disclosure and all content remain available. */}
-</script>
-</body>
+
+<script src="../assets/js/release-presentation.js" defer></script></body>
 </html>
