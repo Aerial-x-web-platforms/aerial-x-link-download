@@ -47,6 +47,15 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
 @media(max-width:390px){.frame{width:calc(100% - 26px)}.quick-summary{grid-template-columns:1fr}.quick-item:first-child{grid-column:auto}.specs,.steps,.capabilities{grid-template-columns:1fr}.top-status{max-width:104px}.cpu-band ul{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
  .cpu-search-label{display:block;margin:14px 0 6px;color:#d8b5ac;font-size:.76rem;font-weight:700}.cpu-search{width:100%;min-height:46px;padding:10px 12px;background:#0d0a0b;border:1px solid #ffffff35;color:#fff;font:inherit;border-radius:3px}.cpu-search::placeholder{color:#9f8984}.cpu-results{color:#c0aaa5;font-size:.76rem;margin:8px 0 0!important}
+
+/* AERIAL X LINK · translucent release windows */
+:root{--glass:rgba(29,21,23,.62);--glass-border:rgba(255,239,232,.17);--motion-ease:cubic-bezier(.22,.68,.2,1)}
+.quick-item,.release,.panel,.spec,.cpu-band,.network-card,.cap,.step,.tech-details,.download-state,.download-lock,.validation-note,.cpu-accordion,.release-window{background:linear-gradient(145deg,rgba(43,29,32,.72),rgba(14,12,14,.56));border-color:var(--glass-border);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 34px rgba(0,0,0,.18)}
+.release{border-radius:18px;box-shadow:0 24px 70px #0007,inset 0 1px 0 #ffffff0b}.quick-summary{gap:12px}.quick-item{border-radius:14px;min-height:124px}.release-main,.release-aside{padding:clamp(19px,3vw,30px)}.panel{border-radius:18px}.specs{background:rgba(255,255,255,.10);border-radius:12px;overflow:hidden}.spec{border:0;min-height:92px}.tech-details{border-radius:14px;overflow:hidden;margin:15px 0}.tech-details>summary{min-height:56px;padding:14px 16px}.tech-details>summary:after{transition:transform .32s var(--motion-ease);transform:rotate(0deg)}.tech-details[open]>summary:after{transform:rotate(45deg)}.tech-details .detail-body{padding:0 16px 17px}.cpu-accordion{border-radius:14px}.cpu-band{border-radius:12px}.network-grid{border-radius:12px;overflow:hidden}.network-card{min-height:110px}.cap{border-radius:13px;border-top:2px solid var(--red2)}.step{border-top:1px solid #ffffff3a;padding:15px;border-radius:12px;background:rgba(255,255,255,.035)}
+.release-windows{padding:18px 0 10px}.window-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:12px}.window-heading h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:7px 0 0}.window-heading p{max-width:360px;margin:0;color:var(--muted);font-size:.8rem}.release-window-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;padding:4px 4px 16px;scrollbar-width:thin;scrollbar-color:#a7473f55 transparent}.release-window{flex:0 0 clamp(240px,25vw,300px);min-height:178px;display:flex;flex-direction:column;gap:8px;padding:19px;border:1px solid var(--glass-border);border-radius:16px;text-decoration:none;scroll-snap-align:start;transition:transform .3s var(--motion-ease),border-color .3s,box-shadow .3s}.release-window:hover{transform:translateY(-4px);border-color:#e46a5d88;box-shadow:0 18px 46px #0008,0 0 24px #a72b1d20}.release-window small{color:#df8b7f;font-size:.62rem;letter-spacing:.14em;font-weight:800}.release-window b{font:500 1.25rem Georgia,serif}.release-window span{color:#cbb8b2;font-size:.76rem;line-height:1.55}.release-window i{font-style:normal;color:#e7a398;font-size:.7rem;font-weight:750;margin-top:auto}.rail-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.rail-hint{font-size:.68rem;color:#c7aaa3;letter-spacing:.08em}.rail-controls>div{display:flex;gap:7px}.rail-arrow{width:46px;height:46px;border:1px solid #ffffff38;border-radius:50%;background:rgba(28,18,20,.72);color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(12px);transition:transform .25s var(--motion-ease),border-color .25s,background .25s}.rail-arrow:hover{transform:translateY(-2px);border-color:#e46a5d;background:#4b2020}.rail-arrow:active{transform:scale(.96)}.glass-section{padding:25px;border:1px solid var(--glass-border);border-radius:18px;background:linear-gradient(145deg,rgba(37,26,29,.64),rgba(14,12,14,.46));backdrop-filter:blur(16px)}
+@media(max-width:760px){.window-heading{display:block}.window-heading p{margin-top:8px}.release-window{flex-basis:82vw}.quick-summary{grid-template-columns:1fr 1fr}.quick-item:first-child{grid-column:1/-1}.glass-section{padding:18px}}
+@media(max-width:390px){.quick-summary{grid-template-columns:1fr}.quick-item:first-child{grid-column:auto}.release-window{flex-basis:86vw}}
+@media(prefers-reduced-motion:reduce){.release-window,.rail-arrow,.tech-details>summary:after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -62,7 +71,17 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
     </header>
 
     <main>
-      <section class="quick-summary" aria-label="Release at a glance">
+      <section class="release-windows" aria-label="Explore release information">
+<div class="window-heading"><div><span class="section-tag">RELEASE GUIDE</span><h2>Choose the information you need.</h2></div><p>Swipe between the phone, Windows host, network and optional model requirements.</p></div>
+<div class="rail-controls"><span class="rail-hint">Horizontal guide · select a card to jump to its full details</span><div><button class="rail-arrow" type="button" data-rail-prev aria-label="Previous release topic">←</button><button class="rail-arrow" type="button" data-rail-next aria-label="Next release topic">→</button></div></div>
+<div class="release-window-rail horizontal-rail" id="release-window-rail" tabindex="0" aria-label="Release information topics">
+<a class="release-window" href="#compatibility"><small>WINDOW 01 · ANDROID</small><b>Phone compatibility</b><span>Android 8.0 / API 26 minimum · 4 GB RAM minimum · ABI details</span><i>View Android details →</i></a>
+<a class="release-window" href="#desktop-host"><small>WINDOW 02 · WINDOWS</small><b>Desktop host requirements</b><span>Supported Windows releases · Docker Desktop · WSL 2 · memory and SSD guidance</span><i>View Windows host →</i></a>
+<a class="release-window" href="#network-pairing"><small>WINDOW 03 · CONNECTION</small><b>Network & pairing</b><span>Owner approval · separate permissions · local-network transfer guidance</span><i>View connection details →</i></a>
+<a class="release-window" href="#chase"><small>WINDOW 04 · OPTIONAL AI</small><b>CHASE model profile</b><span>Separate optional on-device model · RAM and host dependencies</span><i>View CHASE details →</i></a>
+</div>
+</section>
+<section class="quick-summary" aria-label="Release at a glance">
         <div class="quick-item"><small>Current catalogue entry</small><strong>AERIAL X LINK · Version 1.1.0 / Build 101</strong><p>Android companion for the desktop Companion Workspace.</p></div>
         <div class="quick-item"><small>Download status</small><strong>Protected downloads unavailable</strong><p>No public APK or checksum file.</p></div>
         <div class="quick-item"><small>Next step</small><strong>Review compatibility</strong><p>Account verification and private release access are not active.</p></div>
@@ -108,7 +127,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
       </section>
 
       <div class="lower">
-        <section class="panel" id="compatibility">
+        <section class="panel glass-panel" id="compatibility">
           <div class="section-tag">01 / Device compatibility</div>
           <h2>Android compatibility & package details.</h2>
           <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
@@ -192,11 +211,11 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
 
         </section>
 
-        <section class="panel">
+        <section class="panel glass-panel">
           <div class="section-tag">02 / Optional on-device AI</div>
           <h2>Optional CHASE model & desktop host.</h2>
           <p>CHASE’s optional local language model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
-          <details class="tech-details"><summary>CHASE optional on-device AI requirements</summary><div class="detail-body">
+          <details class="tech-details" id="chase"><summary>CHASE optional on-device AI requirements</summary><div class="detail-body">
           <div class="specs">
             <div class="spec"><small>Total device RAM</small><strong>6 GB or more</strong><em>Recommended model profile</em></div>
             <div class="spec"><small>Available RAM</small><strong>2 GB or more</strong><em>Free memory before loading the model</em></div>
@@ -206,7 +225,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
           <p class="small">These are the current CHASE model target requirements, not a claim that all phones with 6 GB RAM will deliver the same speed.</p>
           <div class="validation-note"><b>Desktop dependency:</b> CHASE requires the AERIAL X desktop application and its authenticated Companion services. AERIAL X LINK is the phone companion and cannot run the CHASE model by itself. The optional model is separate from the base APK; its size must be confirmed before a model download is offered.</div>
           </div></details>
-          <details class="tech-details"><summary>Desktop host and self-hosted service requirements</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
+          <details class="tech-details" id="desktop-host"><summary>Desktop host and self-hosted service requirements</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
           <p class="small">AERIAL X LINK pairs with the desktop Companion Workspace. CHASE and the self-hosted release service need a separate desktop host. These are Windows/Docker deployment requirements, not Android phone requirements.</p>
           <div class="specs">
             <div class="spec"><small>Windows host</small><strong>Supported Windows release</strong><em>Current Docker guidance lists Windows 10 Pro/Enterprise/Education 22H2 or Windows 11 23H2+; prefer a currently serviced Windows release</em></div>
@@ -222,7 +241,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
         </section>
       </div>
 
-      <section id="capabilities">
+      <section id="capabilities" class="glass-section">
         <div class="section-tag">03 / Product capabilities</div>
         <h2>Designed around clear device control.</h2>
         <div class="capabilities">
@@ -235,7 +254,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
         </div>
       </section>
 
-      <section id="access">
+      <section id="access" class="glass-section">
         <div class="section-tag">04 / Customer access</div>
         <h2>How protected downloads will work.</h2>
         <div class="steps">
@@ -256,13 +275,17 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
 <script>
 (function(){
  const nav=document.getElementById('release-nav'),toggle=document.getElementById('menu-toggle');
- if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');}));}
- const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('#release-nav a')];
+ if(toggle&&nav){const links=[...nav.querySelectorAll('a')];const close=()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');toggle.focus();};toggle.addEventListener('click',()=>{const open=!nav.classList.contains('open');nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(open)links[0]?.focus();});links.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');}));document.addEventListener('keydown',e=>{if(!nav.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){const items=[toggle,...links],first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});}
+ document.querySelectorAll('.rail-controls').forEach(controls=>{const shell=controls.parentElement,rail=shell.querySelector('.horizontal-rail');if(!rail)return;const step=()=>Math.max(240,Math.round(rail.clientWidth*.78));controls.querySelector('[data-rail-prev]')?.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));controls.querySelector('[data-rail-next]')?.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));});
  const search=document.getElementById('chipset-search'),groups=document.getElementById('cpu-groups'),status=document.getElementById('cpu-results');
  if(search&&groups){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let shown=0;groups.querySelectorAll('.cpu-band').forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});if(status)status.textContent=q?(shown+' manufacturer group(s) match your search.'):'';});}
- if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>io.observe(s));}
+ const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('#release-nav a')];if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>io.observe(s));}
+ document.querySelectorAll('.tech-details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const body=d.querySelector('.detail-body');if(!body||matchMedia('(prefers-reduced-motion: reduce)').matches)return;body.animate([{opacity:.6,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.22,.68,.2,1)'});}));
 })();
+</script>
+<script type="module">
+try{const {animate,inView,stagger}=await import('https://cdn.jsdelivr.net/npm/motion@14.11.1/+esm');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const hero=document.querySelector('.hero');if(hero)animate(hero.querySelectorAll('.kicker,h1,.intro,.hero-side'),{opacity:[.78,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)});inView('.release-windows',(el)=>animate(el.querySelectorAll('.release-window'),{opacity:[.82,1],y:[12,0]},{duration:.55,ease:'easeOut',delay:stagger(.07)}));inView('.quick-summary',(el)=>animate(el.querySelectorAll('.quick-item'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.06)}));inView('.release',(el)=>animate(el.querySelectorAll('.release-main,.release-aside'),{opacity:[.82,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.09)}));inView('.capabilities',(el)=>animate(el.querySelectorAll('.cap'),{opacity:[.82,1],y:[8,0]},{duration:.45,ease:'easeOut',delay:stagger(.045)}));}}
+catch(error){/* Motion is optional; release information remains visible. */}
 </script>
 </body>
 </html>
