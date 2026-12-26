@@ -45,10 +45,12 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
 @media(max-width:760px){:root{--nav:66px}.frame{width:calc(100% - 30px)}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.top-status{max-width:135px;white-space:normal;line-height:1.35;text-align:right;font-size:.59rem}.nav{gap:0;flex-wrap:wrap}.js .nav{display:none;position:absolute;top:var(--nav);left:0;right:0;background:#100d0e;border-bottom:1px solid var(--line);padding:10px 15px 15px;flex-direction:column;align-items:stretch}.js .nav.open{display:flex}.nav a{padding:7px 10px}.hero{padding-top:38px}.quick-summary{grid-template-columns:1fr 1fr}.quick-item:first-child{grid-column:1/-1}.release-main,.release-aside,.panel{padding:21px 17px}.specs{grid-template-columns:1fr 1fr}.cpu-groups,.network-grid{grid-template-columns:1fr}.cpu-band ul{grid-template-columns:1fr 1fr}.capabilities{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.foot{display:block}.foot span{display:block;margin:5px 0}}
 @media(max-width:390px){.frame{width:calc(100% - 26px)}.quick-summary{grid-template-columns:1fr}.quick-item:first-child{grid-column:auto}.specs,.steps,.capabilities{grid-template-columns:1fr}.top-status{max-width:104px}.cpu-band ul{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
- .cpu-search-label{display:block;margin:14px 0 6px;color:#d8b5ac;font-size:.76rem;font-weight:700}.cpu-search{width:100%;min-height:46px;padding:10px 12px;background:#0d0a0b;border:1px solid #ffffff35;color:#fff;font:inherit;border-radius:3px}.cpu-search::placeholder{color:#9f8984}.cpu-results{color:#c0aaa5;font-size:.76rem;margin:8px 0 0!important}\n</style>
+ .cpu-search-label{display:block;margin:14px 0 6px;color:#d8b5ac;font-size:.76rem;font-weight:700}.cpu-search{width:100%;min-height:46px;padding:10px 12px;background:#0d0a0b;border:1px solid #ffffff35;color:#fff;font:inherit;border-radius:3px}.cpu-search::placeholder{color:#9f8984}.cpu-results{color:#c0aaa5;font-size:.76rem;margin:8px 0 0!important}
+</style>
 </head>
 <body>
-  <a class="skip" href="#release">Skip to release information</a>\n  <div class="frame" id="top">
+  <a class="skip" href="#release">Skip to release information</a>
+  <div class="frame" id="top">
     <header class="bar">
       <a class="brand" href="https://aerial-x-web-platforms.github.io/aerial-x-web/" aria-label="AERIAL X homepage"><span class="mark">X</span><span>AERIAL X LINK</span></a>
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="release-nav" aria-label="Open navigation">☰</button>
@@ -131,7 +133,8 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
             <div class="spec"><small>Release evidence</small><strong>3 ABI folders verified</strong><em>Read directly from the 1.1.0 / build 101 APK</em></div>
           </div>
 
-          </div></details>\n          <div class="section-tag" style="margin-top:22px">CPU / CHIPSET FAMILY EXAMPLES</div>
+          </div></details>
+          <div class="section-tag" style="margin-top:22px">CPU / CHIPSET FAMILY EXAMPLES</div>
           <p class="small">These are examples of known processors from each family, not a tested whitelist. The actual compatibility gate is Android 8.0/API 26+, at least 4 GB phone RAM, and an ABI contained in this APK. Prefer a modern 64-bit ARMv8-A chipset; a 4-core CPU is a practical lower recommendation and 8 cores are preferable. There is no enforced GHz threshold in the current APK, and clock speed alone does not prove compatibility.</p>
           <label class="cpu-search-label" for="chipset-search">Find a processor example by manufacturer or model</label><input id="chipset-search" class="cpu-search" type="search" placeholder="Search Qualcomm, MediaTek, Exynos, Tensor, Unisoc…" autocomplete="off"><details class="cpu-accordion">
             <summary><span>Browse chipset family examples</span><small>Not a tested whitelist · Expand by manufacturer</small></summary>
@@ -187,6 +190,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
           <div class="section-tag">02 / Optional on-device AI</div>
           <h2>Optional CHASE model & desktop host.</h2>
           <p>CHASE’s optional local language model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
+          <details class="tech-details"><summary>CHASE optional on-device AI requirements</summary><div class="detail-body">
           <div class="specs">
             <div class="spec"><small>Total device RAM</small><strong>6 GB or more</strong><em>Recommended model profile</em></div>
             <div class="spec"><small>Available RAM</small><strong>2 GB or more</strong><em>Free memory before loading the model</em></div>
@@ -195,7 +199,8 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
           </div>
           <p class="small">These are the current CHASE model target requirements, not a claim that all phones with 6 GB RAM will deliver the same speed.</p>
           <div class="validation-note"><b>Desktop dependency:</b> CHASE requires the AERIAL X desktop application and its authenticated Companion services. AERIAL X LINK is the phone companion and cannot run the CHASE model by itself. The optional model is separate from the base APK; its size must be confirmed before a model download is offered.</div>
-          </div></details>\n          <details class="tech-details"><summary>Desktop host and self-hosted service requirements</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
+          </div></details>
+          <details class="tech-details"><summary>Desktop host and self-hosted service requirements</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
           <p class="small">AERIAL X LINK pairs with the desktop Companion Workspace. CHASE and the self-hosted release service need a separate desktop host. These are Windows/Docker deployment requirements, not Android phone requirements.</p>
           <div class="specs">
             <div class="spec"><small>Windows host</small><strong>Supported Windows release</strong><em>Current Docker guidance lists Windows 10 Pro/Enterprise/Education 22H2 or Windows 11 23H2+; prefer a currently serviced Windows release</em></div>
@@ -206,6 +211,7 @@ h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:
             <div class="spec"><small>Linux Supabase baseline</small><strong>4 GB RAM / 2 cores</strong><em>Supabase's stack minimum on its own; Windows Docker host requirements are higher</em></div>
           </div>
           <div class="validation-note"><b>Host compatibility rule:</b> 4 GB Windows PCs, unsupported Windows builds, and systems without WSL 2/Docker are not supported for the full self-hosted Supabase stack. AERIAL X LINK alone is not a substitute for this desktop service.</div>
+          </div></details>
 
         </section>
       </div>
