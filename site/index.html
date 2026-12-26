@@ -1,169 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="Official AERIAL X LINK 1.1.0 release information, Android compatibility, desktop requirements and secure customer access status.">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="AERIAL X">
-  <meta property="og:title" content="AERIAL X LINK 1.1.0 — Official Release Centre">
-  <meta property="og:description" content="Release details, Android requirements and protected customer access information. Downloads are currently unavailable.">
-  <meta property="og:url" content="https://aerial-x-web-platforms.github.io/aerial-x-link-download/"><meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">
-  <meta name="robots" content="index,follow">
-  <title>AERIAL X LINK 1.1.0 — Official Release Centre</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090a0d;--panel:#11141a;--panel2:#171b23;--ink:#f5f3f1;--muted:#a4a9b2;--line:#ffffff18;--red:#f0445e;--red2:#a91e39;--gold:#e5bd78;--green:#9fd5b5;--max:1180px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
-    a{color:inherit}
-    .frame{width:min(var(--max),calc(100% - 48px));margin:auto}
-    .bar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:13px;font-size:.92rem;font-weight:850;letter-spacing:.19em}
-    .mark{height:38px;width:38px;display:grid;place-items:center;border:1px solid #ff7185a1;color:#fff;border-radius:11px;background:linear-gradient(140deg,#cc3049,#6f192c);font-weight:900;font-size:1.1rem;box-shadow:0 8px 26px #b3203d30}
-    .nav{display:flex;gap:26px;color:#c4c7ce;font-size:.83rem}
-    .nav a{text-decoration:none}.nav a:hover{color:#fff}
-    .top-status{display:flex;align-items:center;gap:9px;color:#d6c4a5;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #e5bd7866}
-    .hero{padding:78px 0 64px;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(270px,.72fr);gap:52px;align-items:end}
-    .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#f58b9c;font-weight:800}
-    h1{font-size:clamp(3.4rem,8vw,7rem);letter-spacing:-.075em;line-height:.9;margin:20px 0 24px;font-weight:850}
-    h1 span{color:var(--red)}
-    .intro{max-width:690px;margin:0;color:#c1c5ce;font-size:clamp(1rem,1.7vw,1.18rem);line-height:1.75}
-    .hero-side{border-left:1px solid #fa6d824a;padding:4px 0 4px 24px}
-    .hero-side .label{font-size:.68rem;color:#939aa7;letter-spacing:.15em;text-transform:uppercase}
-    .hero-side strong{display:block;font-size:1.18rem;margin:8px 0 7px}
-    .hero-side p{color:var(--muted);font-size:.88rem;margin:0}
-    .release{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);background:linear-gradient(110deg,#151820,#101217);border-radius:18px;overflow:hidden}
-    .release-main{padding:32px 34px}
-    .release-aside{padding:32px;border-left:1px solid var(--line);background:#ffffff04}
-    .section-tag{color:#f58b9c;font-size:.69rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
-    h2{font-size:1.28rem;letter-spacing:-.025em;margin:7px 0 17px}
-    .release-name{font-size:1.78rem;line-height:1.18;letter-spacing:-.04em;font-weight:800;margin:12px 0 6px}
-    .release-version{color:#aeb5c0;font-size:.87rem}
-    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-    .pill{border:1px solid #ffffff20;border-radius:999px;padding:6px 10px;color:#d3d7df;font-size:.74rem}
-    .download-state{margin-top:20px;padding:17px 18px;border-left:3px solid var(--gold);background:#d9ad6020;color:#ead9b9}
-    .download-state b{display:block;color:#f5dfb8;margin-bottom:4px;font-size:.91rem}
-    .download-state p{margin:0;color:#cbbd9e;font-size:.85rem}
-    .small{font-size:.82rem;color:var(--muted);margin:13px 0 0}
-    .meta-list{display:grid;gap:0}
-    .meta{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.87rem}
-    .meta:last-child{border:0}
-    .meta span:first-child{color:#929aa7}.meta strong{text-align:right;font-weight:700}
-    .lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
-    .panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:27px 29px;min-width:0}
-    .panel p{color:#b3bac5;margin:0 0 12px;font-size:.9rem}
-    .specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
-    .spec{background:#11151c;padding:15px 16px;min-height:88px}
-    .spec small{display:block;color:#8e97a5;font-size:.7rem;text-transform:uppercase;letter-spacing:.13em;margin-bottom:7px}
-    .spec strong{font-size:1rem;font-weight:750}
-    .spec em{display:block;color:#9da5b2;font-size:.76rem;font-style:normal;margin-top:3px}
-    .capabilities{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 38px}
-    .cap{border-top:2px solid #e34a61;padding:16px 17px;background:#11141a}
-    .cap small{color:#f58b9c;letter-spacing:.13em;font-size:.67rem;font-weight:800}
-    .cap b{display:block;margin:7px 0 5px;font-size:.95rem}
-    .cap p{color:#9ea6b2;margin:0;font-size:.8rem}
-    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 56px}
-    .step{counter-increment:step;border-top:1px solid #ffffff2a;padding:16px 4px 0}
-    .step:before{content:"0" counter(step);display:block;color:#f17c90;font-size:.73rem;font-weight:850;letter-spacing:.14em;margin-bottom:11px}
-    .step b{display:block;font-size:.88rem;margin-bottom:5px}
-    .step p{margin:0;color:#9fa6b2;font-size:.8rem}
-    .foot{border-top:1px solid var(--line);padding:23px 0 35px;color:#7e8794;font-size:.78rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:820px){.hero{grid-template-columns:1fr;gap:28px;padding:56px 0 42px}.hero-side{max-width:540px}.release{grid-template-columns:1fr}.release-aside{border-left:0;border-top:1px solid var(--line)}.capabilities{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
-    @media(max-width:600px){.frame{width:calc(100% - 28px)}.bar{height:68px}.nav{display:none}.top-status{font-size:.65rem}.hero{padding-top:47px}h1{font-size:clamp(3.3rem,17vw,5rem)}.release-main,.release-aside,.panel{padding:22px 19px}.lower{grid-template-columns:1fr}.capabilities{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.specs{grid-template-columns:1fr 1fr}.foot{display:block}.foot span{display:block;margin:5px 0}}
-    .cpu-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-    .cpu-band{border-top:2px solid #e34a61;padding:16px 17px;background:#11141a;border-radius:10px;min-width:0}
-    .cpu-band h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#f58b9c;margin:0 0 11px}
-    .cpu-band ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;margin:0;padding:0}
-    .cpu-band li{background:#0d1016;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:.78rem;color:#e5e8ee;overflow-wrap:anywhere}
-    .cpu-note{margin-top:10px;font-size:.78rem;color:#aab2be}
-    .network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
-    .network-card{background:#11151c;padding:15px 16px;min-height:100px}
-    .network-card small{display:block;color:#f58b9c;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:7px}
-    .network-card b{display:block;color:#f5f3f1;font-size:.92rem;margin-bottom:4px}
-    .network-card p{color:#9da5b2;font-size:.78rem;margin:0}
-    .validation-note{border-left:2px solid var(--red);background:#f0445e10;padding:12px 14px;color:#bfc5cf;font-size:.82rem;margin-top:14px}
-    @media(max-width:820px){.cpu-groups{grid-template-columns:1fr 1fr}}
-    @media(max-width:600px){.cpu-groups,.network-grid{grid-template-columns:1fr}.cpu-band ul{grid-template-columns:1fr 1fr}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  
-:root{--bg:#09090b;--panel:#111115;--panel2:#17171d;--ink:#f5f2ef;--muted:#aaa5a5;--line:#ffffff1b;--red:#ef405b;--gold:#d9bd8a;--max:1220px;--nav:76px}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 16px)}body{background:radial-gradient(ellipse at 84% 8%,#a51e351a,transparent 30%),var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;overflow-x:hidden}
-.frame{width:min(var(--max),calc(100% - 56px))}.bar{height:var(--nav);position:sticky;top:0;z-index:40;background:#09090bed;backdrop-filter:blur(18px);gap:18px}
-.brand{font-size:.82rem;white-space:nowrap}.mark{border-radius:10px}.nav{gap:20px}.nav a{min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;font-size:.76rem}
-.nav a:hover,.nav a[aria-current=location]{color:#fff;border-color:var(--red)}.top-status{font-size:.65rem;letter-spacing:.08em;white-space:nowrap;color:#e7cfaa}
-.hero{padding:74px 0 48px;gap:44px}.kicker{color:#f18a98}.hero-side{border-left-color:#ef405b70}h1{font-size:clamp(3.1rem,7vw,6.3rem);letter-spacing:-.085em}
-.release{border-radius:10px;border-color:#ffffff24;background:linear-gradient(125deg,#19151a,#111115 65%);box-shadow:0 26px 75px #0005}.release-main,.release-aside{padding:30px}.release-aside{background:#ffffff03}
-.release-name{font-size:2rem;letter-spacing:-.05em}.pill{border-radius:5px;background:#ffffff05}
-.download-state{border-left-color:var(--gold);background:#d9bd8a12;border-radius:0 7px 7px 0}
-.download-lock{display:grid;gap:5px;margin-top:16px;padding:14px 16px;border:1px solid #d9bd8a55;border-radius:6px;background:#d9bd8a0b;color:#e8d9bd}
-.download-lock b{font-size:.83rem}.download-lock span{font-size:.78rem;color:#c6b99f;line-height:1.55}
-.lower{gap:14px;margin:16px 0}.panel{border-radius:9px;background:linear-gradient(150deg,#15151a,#101014);padding:26px 25px}
-.panel h2{font-size:1.4rem;letter-spacing:-.04em}.panel p{line-height:1.7}
-.specs{border-radius:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.spec{min-height:96px;background:#121217;padding:14px}.spec em{line-height:1.5}
-.capabilities{gap:10px;margin:16px 0 42px}.cap{border-top:2px solid var(--red);background:#131318;border-radius:0 0 6px 6px;padding:17px}
-.steps{gap:16px;margin-bottom:58px}.step{padding-top:17px}
-.cpu-accordion{margin-top:12px;border:1px solid #ffffff1f;border-radius:8px;background:#0e0e12;overflow:hidden}
-.cpu-accordion summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 18px;color:#f5f2ef;font-weight:750;font-size:.88rem;min-height:56px}
-.cpu-accordion summary::-webkit-details-marker{display:none}.cpu-accordion summary:after{content:"+";font-size:1.3rem;color:#f18a98}
-.cpu-accordion[open] summary:after{content:"−"}.cpu-accordion summary small{font-size:.7rem;color:#9d9695;font-weight:500;text-align:right}
-.cpu-accordion .cpu-groups{padding:0 14px 16px}.cpu-band{border-radius:6px}.cpu-band li{line-height:1.4}
-.network-grid{border-radius:7px}.network-card{min-height:112px}.validation-note{border-radius:0 6px 6px 0;line-height:1.6}
-.menu-toggle{display:none;min-width:44px;min-height:44px;border:1px solid var(--line);background:#151519;color:#fff;border-radius:5px;font:inherit}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff8191;outline-offset:4px;box-shadow:0 0 0 5px #ef405b25;border-radius:3px}
-@media(max-width:900px){.bar{height:68px}.hero{padding:56px 0 38px}.release{grid-template-columns:1fr}.release-aside{border-left:0;border-top:1px solid var(--line)}.lower{grid-template-columns:1fr 1fr}.nav{gap:12px}.top-status{max-width:170px;text-align:right}}
-@media(max-width:680px){.frame{width:calc(100% - 30px)}.bar{height:66px;position:sticky}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;order:3}
-.top-status{margin-left:auto;font-size:.58rem;max-width:132px;white-space:normal;line-height:1.3}.nav{display:none;position:absolute;top:66px;left:-15px;right:-15px;background:#101014;border-bottom:1px solid var(--line);padding:10px 15px 16px;flex-direction:column;align-items:stretch;gap:0}
-.nav.open{display:flex}.nav a{padding:8px 10px;border-bottom:1px solid #ffffff10}.hero{padding:48px 0 32px;gap:22px}h1{font-size:clamp(3.1rem,16vw,4.7rem)}
-.hero-side{padding-left:17px}.release-main,.release-aside,.panel{padding:21px 17px}.release-name{font-size:1.65rem}.lower{grid-template-columns:1fr}
-.specs{grid-template-columns:1fr 1fr}.capabilities{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;gap:12px}
-.cpu-accordion summary{align-items:flex-start;flex-direction:column;gap:4px}.cpu-accordion summary:after{position:absolute;right:30px}.cpu-accordion summary small{text-align:left;padding-right:25px}
-.cpu-groups{grid-template-columns:1fr}.network-grid{grid-template-columns:1fr}.foot{display:grid;gap:7px}}
-@media(max-width:380px){.specs{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top-status{max-width:105px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-  
-/* Editorial deep-red release centre, paired with the AERIAL X platform site */
-:root{--bg:#080708;--panel:#130f10;--panel2:#1d1516;--ink:#f7f2ee;--muted:#c0aaa5;--line:#ffffff20;--red:#b72c27;--gold:#cda69b;--max:1220px}
-body{background:radial-gradient(ellipse at 84% 5%,#9c211f30,transparent 34%),radial-gradient(ellipse at 5% 44%,#55291b1d,transparent 30%),#080708;letter-spacing:-.015em}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
-header{background:#080708ed;border-bottom-color:#ffffff1c;backdrop-filter:blur(18px)}
-.brand .mark{background:linear-gradient(145deg,#a72b1d,#55291b);border-color:#d66a59;box-shadow:0 8px 25px #a72b1d44}
-.nav a{color:#cdbdb8}.nav a:hover,.nav a[aria-current=location]{border-color:#d34a40;color:#fff}
-.top-status{color:#e2b4a9}.top-status .dot{background:#d7a69b;box-shadow:0 0 12px #d7a69b}
-.hero{padding:78px 0 60px;gap:42px}.kicker{color:#d9a69a}
-h1,h2,.release-name{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.065em}
-h1{font-size:clamp(3.5rem,7.2vw,6.5rem);line-height:.94}h1 span{color:#dc766a;font-style:italic}
-.intro{color:#d2c4c0;line-height:1.8;font-size:1.04rem}
-.hero-side{background:linear-gradient(145deg,#281516,#120d0e);border:1px solid #a95a4d55;box-shadow:0 25px 70px #0007;padding:28px}
-.hero-side .label{color:#d9a69a}.hero-side strong{font:500 1.5rem Georgia,serif;color:#f7f2ee}.hero-side p{color:#c0aaa5;line-height:1.7}
-.release{border-color:#ffffff25;background:linear-gradient(130deg,#211516,#110d0e 70%);box-shadow:0 28px 80px #0008}
-.release-main,.release-aside{padding:30px}.release-aside{background:#ffffff04;border-left-color:#ffffff1b}
-.release-name{font-size:2.2rem}.release-copy{color:#c0aaa5}
-.download-state{border-left-color:#cda69b;background:#cda69b12;border-radius:0 6px 6px 0;color:#f0d8d0}
-.download-lock{border-color:#cda69b70;background:#cda69b0d;color:#f2ded6}
-.download-lock span{color:#cdb5ad}
-.meta{border-bottom-color:#ffffff17}.meta span{color:#ae9791}.meta strong{color:#f7f2ee}
-.panel,.spec,.cap,.step,.network-card{background:linear-gradient(145deg,#1a1415,#100c0d);border-color:#ffffff1b}
-.panel{border-radius:8px}.panel h2{font-family:Georgia,serif;font-size:1.7rem}.panel p,.small{color:#c0aaa5;line-height:1.72}
-.section-tag{color:#d58a7d}.spec small{color:#c58f85}.spec strong{color:#f7f2ee}.spec em{color:#bca7a1}
-.cpu-accordion{background:#100c0d;border-color:#ffffff25}.cpu-accordion summary{color:#f7f2ee}.cpu-accordion summary:after{color:#e17b70}
-.cpu-band{background:#1a1415;border-color:#ffffff1c}.cpu-band h3{color:#f0d9d3}.cpu-band li{color:#c0aaa5}
-.cap{border-top-color:#b72c27}.cap b{color:#f7f2ee}.cap p{color:#c0aaa5}
-.steps .step{border-top-color:#a72b1d}.step b{color:#f7f2ee}.step p{color:#c0aaa5}
-.validation-note{background:#cda69b0d;border-color:#cda69b66;color:#e4c9c0}
-.btn,.button{border-radius:4px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1b5aa;outline-offset:4px;box-shadow:0 0 0 5px #b72c2730}
-.foot{border-top-color:#ffffff1c;color:#a68f89}
-@media(max-width:900px){.hero{padding:56px 0 40px}.release{grid-template-columns:1fr}.release-aside{border-left:0;border-top:1px solid #ffffff1b}}
-@media(max-width:680px){.hero{padding:48px 0 32px}.release-main,.release-aside,.panel{padding:22px 17px}.hero-side{padding:22px}.release-name{font-size:1.85rem}}
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080708">
+<meta name="description" content="Official AERIAL X LINK release information: version 1.1.0 build 101, Android compatibility, desktop requirements and protected customer-access status. Downloads are unavailable.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AERIAL X">
+<meta property="og:title" content="AERIAL X LINK 1.1.0 — Official Release Centre">
+<meta property="og:description" content="Release details, Android requirements and protected customer access. No public APK or checksum download.">
+<meta property="og:url" content="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">
+<meta name="robots" content="index,follow">
+<title>AERIAL X LINK 1.1.0 — Official Release Centre</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{color-scheme:dark;--bg:#080708;--panel:#130f10;--panel2:#1d1516;--ink:#f7f2ee;--muted:#c0aaa5;--line:#ffffff20;--red:#b72c27;--red2:#e46a5d;--gold:#cda69b;--max:1180px;--nav:70px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 16px)}body{margin:0;background:radial-gradient(ellipse at 82% 5%,#9c211f2b,transparent 34%),radial-gradient(ellipse at 5% 45%,#55291b18,transparent 30%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}.frame{width:min(var(--max),calc(100% - 48px));margin:auto}a{color:inherit}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#111;padding:10px 14px}.skip:focus{top:10px}
+.bar{height:var(--nav);position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#080708ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:.82rem;font-weight:850;letter-spacing:.18em;white-space:nowrap}.mark{height:36px;width:36px;display:grid;place-items:center;border:1px solid #d66a59;color:#fff;border-radius:9px;background:linear-gradient(145deg,#a72b1d,#55291b);font-weight:900;box-shadow:0 8px 25px #a72b1d44}
+.nav{display:flex;gap:20px;color:#cdbdb8;font-size:.78rem}.nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}.nav a:hover,.nav a[aria-current=location]{color:#fff;border-color:var(--red2)}
+.top-status{display:flex;align-items:center;gap:8px;color:#e2b4a9;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #cda69b80;flex:none}
+.menu-toggle{display:none;min-width:46px;min-height:46px;border:1px solid var(--line);background:#171113;color:#fff;border-radius:5px;font:inherit}
+.hero{padding:58px 0 32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:34px;align-items:end}.kicker,.section-tag{font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;color:#d98a7e;font-weight:800}
+h1,h2,.release-name{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.06em}h1{font-size:clamp(3.2rem,7vw,6.2rem);line-height:.94;margin:15px 0 17px}h1 span{color:var(--red2);font-style:italic}.intro{max-width:690px;margin:0;color:#d2c4c0;font-size:1.02rem;line-height:1.8}
+.hero-side{border-left:2px solid #c04a40;padding:4px 0 4px 20px}.hero-side .label{font-size:.67rem;color:#d9a69a;letter-spacing:.14em;text-transform:uppercase}.hero-side strong{display:block;font:500 1.35rem Georgia,serif;margin:8px 0}.hero-side p{color:var(--muted);font-size:.86rem;margin:0}
+.quick-summary{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin:0 0 22px}.quick-item{padding:16px 18px;border:1px solid #ffffff20;background:linear-gradient(145deg,#1a1415,#100c0d);min-width:0}.quick-item small{display:block;color:#d98a7e;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase}.quick-item strong{display:block;margin-top:5px;font-size:.94rem}.quick-item p{margin:4px 0 0;color:var(--muted);font-size:.78rem}
+.release{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid #a95a4d55;background:linear-gradient(110deg,#211516,#110d0e 70%);border-radius:9px;overflow:hidden;box-shadow:0 20px 65px #0006}.release-main,.release-aside{padding:27px 29px}.release-aside{border-left:1px solid var(--line);background:#ffffff04}
+h2{font-size:1.35rem;margin:7px 0 15px}.release-name{font-size:2rem;line-height:1.18;margin:10px 0 5px}.release-version{color:#c0aaa5;font-size:.87rem}.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pill{border:1px solid #ffffff25;border-radius:4px;padding:5px 9px;color:#e1d5d1;font-size:.72rem}
+.download-state{margin-top:16px;padding:15px 16px;border-left:3px solid var(--gold);background:#cda69b12;color:#f0d8d0}.download-state b{display:block;margin-bottom:4px;font-size:.9rem}.download-state p{margin:0;color:#cdb5ad;font-size:.82rem}.download-lock{display:grid;gap:4px;margin-top:12px;padding:13px 15px;border:1px solid #cda69b65;background:#cda69b0b;color:#f2ded6}.download-lock b{font-size:.82rem}.download-lock span{font-size:.77rem;color:#cdb5ad}.small{font-size:.8rem;color:var(--muted);margin:12px 0 0;line-height:1.7}
+.meta-list{display:grid}.meta{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.83rem}.meta:last-child{border:0}.meta span:first-child{color:#b69e98}.meta strong{text-align:right}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.panel{border:1px solid var(--line);background:linear-gradient(150deg,#171113,#100c0d);padding:24px;min-width:0}.panel h2{font-size:1.5rem}.panel p{color:var(--muted);margin:0 0 12px;font-size:.87rem;line-height:1.7}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);overflow:hidden;margin-top:15px}.spec{background:#151011;padding:13px;min-height:90px;min-width:0}.spec small{display:block;color:#d98a7e;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.spec strong{font-size:.95rem}.spec em{display:block;color:#c0aaa5;font-size:.74rem;font-style:normal;margin-top:3px;line-height:1.5}
+.cpu-accordion{margin-top:12px;border:1px solid #ffffff24;background:#0e0b0c;overflow:hidden}.cpu-accordion summary,.tech-details summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;color:#f5e9e4;font-weight:750}.cpu-accordion summary::-webkit-details-marker,.tech-details summary::-webkit-details-marker{display:none}.cpu-accordion summary:after,.tech-details summary:after{content:"+";font-size:1.25rem;color:var(--red2)}.cpu-accordion[open] summary:after,.tech-details[open]>summary:after{content:"−"}.cpu-accordion summary small{font-size:.7rem;color:#c0aaa5;font-weight:500;text-align:right}
+.cpu-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 14px}.cpu-band{border-top:2px solid var(--red);padding:14px;background:#171113;min-width:0}.cpu-band h3{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:#e2a096;margin:0 0 10px}.cpu-band ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}.cpu-band li{background:#100c0d;border:1px solid var(--line);padding:6px 8px;font-size:.75rem;color:#eee2de;overflow-wrap:anywhere}.cpu-note{margin-top:10px;font-size:.76rem;color:var(--muted)}
+.network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}.network-card{background:#171113;padding:14px;min-height:98px}.network-card small{display:block;color:#d98a7e;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}.network-card b{display:block;font-size:.9rem;margin-bottom:4px}.network-card p{font-size:.76rem;margin:0}
+.validation-note{border-left:2px solid var(--red2);background:#b72c2712;padding:12px 14px;color:#d1c0bb;font-size:.8rem;line-height:1.65;margin-top:13px}
+.tech-details{border:1px solid #ffffff20;background:#120e0f;margin:13px 0}.tech-details>summary{font-size:.93rem}.tech-details .detail-body{padding:0 17px 17px}.capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 36px}.cap{border-top:2px solid var(--red);padding:15px;background:#171113}.cap small{color:#e2a096;font-size:.65rem;letter-spacing:.1em;font-weight:800}.cap b{display:block;margin:6px 0;font-size:.9rem}.cap p{color:var(--muted);margin:0;font-size:.77rem}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 50px}.step{counter-increment:step;border-top:1px solid #ffffff35;padding:14px 4px 0}.step:before{content:"0" counter(step);display:block;color:#e28b7e;font-size:.72rem;font-weight:850;letter-spacing:.13em;margin-bottom:9px}.step b{display:block;font-size:.86rem;margin-bottom:4px}.step p{margin:0;color:var(--muted);font-size:.78rem}
+.foot{border-top:1px solid var(--line);padding:22px 0 32px;color:#a68f89;font-size:.73rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #f1b5aa;outline-offset:4px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px;padding:45px 0 24px}.release{grid-template-columns:1fr}.release-aside{border-left:0;border-top:1px solid var(--line)}.lower{grid-template-columns:1fr}.capabilities{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){:root{--nav:66px}.frame{width:calc(100% - 30px)}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.top-status{max-width:135px;white-space:normal;line-height:1.35;text-align:right;font-size:.59rem}.nav{gap:0;flex-wrap:wrap}.js .nav{display:none;position:absolute;top:var(--nav);left:0;right:0;background:#100d0e;border-bottom:1px solid var(--line);padding:10px 15px 15px;flex-direction:column;align-items:stretch}.js .nav.open{display:flex}.nav a{padding:7px 10px}.hero{padding-top:38px}.quick-summary{grid-template-columns:1fr 1fr}.quick-item:first-child{grid-column:1/-1}.release-main,.release-aside,.panel{padding:21px 17px}.specs{grid-template-columns:1fr 1fr}.cpu-groups,.network-grid{grid-template-columns:1fr}.cpu-band ul{grid-template-columns:1fr 1fr}.capabilities{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.foot{display:block}.foot span{display:block;margin:5px 0}}
+@media(max-width:390px){.frame{width:calc(100% - 26px)}.quick-summary{grid-template-columns:1fr}.quick-item:first-child{grid-column:auto}.specs,.steps,.capabilities{grid-template-columns:1fr}.top-status{max-width:104px}.cpu-band ul{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+ .cpu-search-label{display:block;margin:14px 0 6px;color:#d8b5ac;font-size:.76rem;font-weight:700}.cpu-search{width:100%;min-height:46px;padding:10px 12px;background:#0d0a0b;border:1px solid #ffffff35;color:#fff;font:inherit;border-radius:3px}.cpu-search::placeholder{color:#9f8984}.cpu-results{color:#c0aaa5;font-size:.76rem;margin:8px 0 0!important}\n</style>
 </head>
 <body>
-  <div class="frame" id="top">
+  <a class="skip" href="#release">Skip to release information</a>\n  <div class="frame" id="top">
     <header class="bar">
       <a class="brand" href="https://aerial-x-web-platforms.github.io/aerial-x-web/" aria-label="AERIAL X homepage"><span class="mark">X</span><span>AERIAL X LINK</span></a>
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="release-nav" aria-label="Open navigation">☰</button>
@@ -178,7 +63,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
         <div>
           <div class="kicker">AERIAL X · Official software distribution</div>
           <h1>Built to<br>work <span>together.</span></h1>
-          <p class="intro">AERIAL X LINK connects your Android device with the AERIAL X desktop Companion Workspace. Pair devices deliberately, move files with integrity checks, and keep important actions visible and under your control.</p>
+          <p class="intro">AERIAL X LINK is the Android companion for the desktop Companion Workspace. It is designed for owner-approved pairing and controlled file exchange; connecting a phone does not automatically authorise every operation.</p>
         </div>
         <aside class="hero-side">
           <div class="label">Distribution centre</div>
@@ -217,7 +102,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
       <div class="lower">
         <section class="panel" id="compatibility">
           <div class="section-tag">01 / Device compatibility</div>
-          <h2>Check the platform first.</h2>
+          <h2>Android compatibility & package details.</h2>
           <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
           <div class="specs">
             <div class="spec"><small>Operating system</small><strong>Android 8.0+</strong><em>API 26+ · Android 7.1 and below are not supported</em></div>
@@ -228,7 +113,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
           </div>
           <p class="small">The package configuration does not currently enforce a particular CPU model, core count or clock speed. We will publish the exact supported ABI list with a verified release artifact.</p>
 
-          <div class="section-tag" style="margin-top:22px">APP SIZE / STORAGE / ABI</div>
+          <details class="tech-details"><summary>App size, storage and packaged Android ABI</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">APP SIZE / STORAGE / ABI</div>
           <div class="specs">
             <div class="spec"><small>Download size · verified APK</small><strong>57.31 MB</strong><em>54.65 MiB · 57,309,387 bytes</em></div>
             <div class="spec"><small>Installed size</small><strong>Device-dependent</strong><em>Final on-device footprint has not yet been measured across physical phones</em></div>
@@ -246,11 +131,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
             <div class="spec"><small>Release evidence</small><strong>3 ABI folders verified</strong><em>Read directly from the 1.1.0 / build 101 APK</em></div>
           </div>
 
-          <div class="section-tag" style="margin-top:22px">CPU / CHIPSET FAMILY EXAMPLES</div>
+          </div></details>\n          <div class="section-tag" style="margin-top:22px">CPU / CHIPSET FAMILY EXAMPLES</div>
           <p class="small">These are examples of known processors from each family, not a tested whitelist. The actual compatibility gate is Android 8.0/API 26+, at least 4 GB phone RAM, and an ABI contained in this APK. Prefer a modern 64-bit ARMv8-A chipset; a 4-core CPU is a practical lower recommendation and 8 cores are preferable. There is no enforced GHz threshold in the current APK, and clock speed alone does not prove compatibility.</p>
-          <details class="cpu-accordion">
+          <label class="cpu-search-label" for="chipset-search">Find a processor example by manufacturer or model</label><input id="chipset-search" class="cpu-search" type="search" placeholder="Search Qualcomm, MediaTek, Exynos, Tensor, Unisoc…" autocomplete="off"><details class="cpu-accordion">
             <summary><span>Browse chipset family examples</span><small>Not a tested whitelist · Expand by manufacturer</small></summary>
-          <div class="cpu-groups">
+          <div class="cpu-groups" id="cpu-groups">
             <article class="cpu-band">
               <h3>Snapdragon · Qualcomm</h3>
               <ul>
@@ -300,7 +185,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
 
         <section class="panel">
           <div class="section-tag">02 / Optional on-device AI</div>
-          <h2>CHASE hardware profile.</h2>
+          <h2>Optional CHASE model & desktop host.</h2>
           <p>CHASE’s optional local language model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
           <div class="specs">
             <div class="spec"><small>Total device RAM</small><strong>6 GB or more</strong><em>Recommended model profile</em></div>
@@ -310,7 +195,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
           </div>
           <p class="small">These are the current CHASE model target requirements, not a claim that all phones with 6 GB RAM will deliver the same speed.</p>
           <div class="validation-note"><b>Desktop dependency:</b> CHASE requires the AERIAL X desktop application and its authenticated Companion services. AERIAL X LINK is the phone companion and cannot run the CHASE model by itself. The optional model is separate from the base APK; its size must be confirmed before a model download is offered.</div>
-          <div class="section-tag" style="margin-top:24px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
+          </div></details>\n          <details class="tech-details"><summary>Desktop host and self-hosted service requirements</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
           <p class="small">AERIAL X LINK pairs with the desktop Companion Workspace. CHASE and the self-hosted release service need a separate desktop host. These are Windows/Docker deployment requirements, not Android phone requirements.</p>
           <div class="specs">
             <div class="spec"><small>Windows host</small><strong>Supported Windows release</strong><em>Current Docker guidance lists Windows 10 Pro/Enterprise/Education 22H2 or Windows 11 23H2+; prefer a currently serviced Windows release</em></div>
@@ -343,16 +228,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1
         <h2>How protected downloads will work.</h2>
         <div class="steps">
           <div class="step"><b>Verify your account</b><p>Sign in through the official AERIAL X identity service.</p></div>
-          <div class="step"><b>Check release access</b><p>The server validates plan entitlement and release availability.</p></div>
-          <div class="step"><b>Check your device</b><p>Platform, architecture and release compatibility are checked.</p></div>
-          <div class="step"><b>Receive a secure grant</b><p>A short-lived protected download is issued only after approval.</p></div>
+          <div class="step"><b>Check release access</b><p>The private service checks the verified account, current entitlement and release availability.</p></div>
+          <div class="step"><b>Check your device</b><p>Android version, packaged ABI and applicable device requirements are checked. If a requirement cannot be verified, access must fail closed.</p></div>
+          <div class="step"><b>Receive a secure grant</b><p>A short-lived, single-use grant is issued only after all checks pass; the private service redeems it before streaming a protected file.</p></div>
         </div>
       </section>
     </main>
 
     <footer class="foot">
       <span>AERIAL X · Official Release Centre</span>
-      <span>Version information is published separately from private installation files.</span>
+      <span>Public catalogue only · Credentials, signing keys, customer records and private release files remain in protected services and storage.</span>
       <span>© 2026 AERIAL X</span>
     </footer>
   </div>
