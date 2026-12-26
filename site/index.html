@@ -124,7 +124,43 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff
 @media(max-width:380px){.specs{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top-status{max-width:105px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-  </style>
+  
+/* Editorial deep-red release centre, paired with the AERIAL X platform site */
+:root{--bg:#080708;--panel:#130f10;--panel2:#1d1516;--ink:#f7f2ee;--muted:#c0aaa5;--line:#ffffff20;--red:#b72c27;--gold:#cda69b;--max:1220px}
+body{background:radial-gradient(ellipse at 84% 5%,#9c211f30,transparent 34%),radial-gradient(ellipse at 5% 44%,#55291b1d,transparent 30%),#080708;letter-spacing:-.015em}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+header{background:#080708ed;border-bottom-color:#ffffff1c;backdrop-filter:blur(18px)}
+.brand .mark{background:linear-gradient(145deg,#a72b1d,#55291b);border-color:#d66a59;box-shadow:0 8px 25px #a72b1d44}
+.nav a{color:#cdbdb8}.nav a:hover,.nav a[aria-current=location]{border-color:#d34a40;color:#fff}
+.top-status{color:#e2b4a9}.top-status .dot{background:#d7a69b;box-shadow:0 0 12px #d7a69b}
+.hero{padding:78px 0 60px;gap:42px}.kicker{color:#d9a69a}
+h1,h2,.release-name{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.065em}
+h1{font-size:clamp(3.5rem,7.2vw,6.5rem);line-height:.94}h1 span{color:#dc766a;font-style:italic}
+.intro{color:#d2c4c0;line-height:1.8;font-size:1.04rem}
+.hero-side{background:linear-gradient(145deg,#281516,#120d0e);border:1px solid #a95a4d55;box-shadow:0 25px 70px #0007;padding:28px}
+.hero-side .label{color:#d9a69a}.hero-side strong{font:500 1.5rem Georgia,serif;color:#f7f2ee}.hero-side p{color:#c0aaa5;line-height:1.7}
+.release{border-color:#ffffff25;background:linear-gradient(130deg,#211516,#110d0e 70%);box-shadow:0 28px 80px #0008}
+.release-main,.release-aside{padding:30px}.release-aside{background:#ffffff04;border-left-color:#ffffff1b}
+.release-name{font-size:2.2rem}.release-copy{color:#c0aaa5}
+.download-state{border-left-color:#cda69b;background:#cda69b12;border-radius:0 6px 6px 0;color:#f0d8d0}
+.download-lock{border-color:#cda69b70;background:#cda69b0d;color:#f2ded6}
+.download-lock span{color:#cdb5ad}
+.meta{border-bottom-color:#ffffff17}.meta span{color:#ae9791}.meta strong{color:#f7f2ee}
+.panel,.spec,.cap,.step,.network-card{background:linear-gradient(145deg,#1a1415,#100c0d);border-color:#ffffff1b}
+.panel{border-radius:8px}.panel h2{font-family:Georgia,serif;font-size:1.7rem}.panel p,.small{color:#c0aaa5;line-height:1.72}
+.section-tag{color:#d58a7d}.spec small{color:#c58f85}.spec strong{color:#f7f2ee}.spec em{color:#bca7a1}
+.cpu-accordion{background:#100c0d;border-color:#ffffff25}.cpu-accordion summary{color:#f7f2ee}.cpu-accordion summary:after{color:#e17b70}
+.cpu-band{background:#1a1415;border-color:#ffffff1c}.cpu-band h3{color:#f0d9d3}.cpu-band li{color:#c0aaa5}
+.cap{border-top-color:#b72c27}.cap b{color:#f7f2ee}.cap p{color:#c0aaa5}
+.steps .step{border-top-color:#a72b1d}.step b{color:#f7f2ee}.step p{color:#c0aaa5}
+.validation-note{background:#cda69b0d;border-color:#cda69b66;color:#e4c9c0}
+.btn,.button{border-radius:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1b5aa;outline-offset:4px;box-shadow:0 0 0 5px #b72c2730}
+.foot{border-top-color:#ffffff1c;color:#a68f89}
+@media(max-width:900px){.hero{padding:56px 0 40px}.release{grid-template-columns:1fr}.release-aside{border-left:0;border-top:1px solid #ffffff1b}}
+@media(max-width:680px){.hero{padding:48px 0 32px}.release-main,.release-aside,.panel{padding:22px 17px}.hero-side{padding:22px}.release-name{font-size:1.85rem}}
+
+</style>
 </head>
 <body>
   <div class="frame" id="top">
