@@ -30,8 +30,9 @@ Do not put release files in this repository's Pages artifact, a public GitHub Re
 
 - App version: 1.1.0 (version code 101).
 - Minimum Android version declared by the APK: Android 8.0 / API 26.
-- Product compatibility policy: 6 GB physical RAM minimum.
-- At least 800 MB free storage for the optional CHASE on-device model download.
+- Base LINK companion profile: 4 GB physical RAM minimum.
+- Optional CHASE on-device model profile: 6 GB total RAM and at least 2 GB available RAM before model loading.
+- CHASE model files are separate from the base APK; publish their verified download size and storage requirement before enabling that download.
 - Current package type: debug/test build. A production release requires a separately signed build and verified release evidence.
 
 A normal mobile webpage cannot reliably read exact physical RAM. Browser memory hints are coarse and must not be treated as device proof. The private release service must fail closed if it cannot validate the device requirement. The Android app must also re-check device compatibility before loading the on-device CHASE model.
