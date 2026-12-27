@@ -79,6 +79,23 @@ body{
 /* Release details remain ordinary, immediately visible content: no forced full-screen slide snapping. */
 html{scroll-snap-type:none;scroll-behavior:smooth}
 main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
+
+/* Release Centre navigation and card motion: short, readable, reduced-motion safe. */
+@keyframes ax-release-in{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ax-release-out{to{opacity:0;transform:translate3d(-5px,0,0)}}
+@keyframes ax-release-page-in{from{opacity:0;transform:translate3d(7px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:ax-release-out .16s ease both}
+::view-transition-new(root){animation:ax-release-page-in .24s ease both}
+@media(prefers-reduced-motion:no-preference){
+  .release-main,.quick-summary,.hero,.release-window,.glass-panel,.glass-section{animation:ax-release-in .48s cubic-bezier(.2,.7,.2,1) both}
+  .quick-summary{animation-delay:.05s}
+  .glass-panel,.glass-section,.cap,.spec,.network-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .glass-panel:hover,.glass-section:hover,.cap:hover,.spec:hover,.network-card:hover{transform:translateY(-3px);border-color:rgba(228,106,93,.5);box-shadow:0 16px 36px rgba(0,0,0,.32),0 0 24px rgba(183,44,39,.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
 </style>
 </head>
 <body>
