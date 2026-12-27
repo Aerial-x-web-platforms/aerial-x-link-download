@@ -26,3 +26,5 @@ main>section.release-windows{padding-top:24px!important}
 @media(max-width:1000px){.release-window-rail,.release-window-rail.horizontal-rail{grid-template-columns:repeat(2,minmax(0,1fr))!important}.release-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.release-window-rail,.release-window-rail.horizontal-rail{grid-template-columns:1fr!important}.release-photo-grid{grid-template-columns:1fr}.release-photo-grid img{height:230px}.release-video{grid-template-columns:1fr}.access-login{align-items:stretch}.access-login a{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+main>section#compatibility{overflow:visible!important;overscroll-behavior:auto!important}
