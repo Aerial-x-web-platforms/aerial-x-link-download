@@ -1,0 +1,25 @@
+/* Final AERIAL X LINK Release Centre: readable processing state, low-card layout. */
+html{scroll-snap-type:none!important;scroll-behavior:smooth}
+main>section{min-height:0!important;display:block!important;padding:clamp(38px,5vw,70px) 0!important;scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+main>section.hero{display:grid!important;padding:54px 0 28px!important}
+.release-windows,.quick-summary,.rail-controls{display:none!important}
+.ax-processing{display:grid;grid-template-columns:52px minmax(0,1fr);gap:15px;align-items:center;margin:20px 0;padding:22px;border:1px solid #ffffff2b;border-left:3px solid #e46a5d;border-radius:12px;background:linear-gradient(135deg,rgba(32,22,24,.88),rgba(12,15,22,.75));backdrop-filter:blur(12px)}
+.ax-processing-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #e46a5d88;border-radius:50%;background:#a72b1d26;color:#f1a79d;font-size:1.4rem}
+.ax-processing strong{display:block;font:500 1.22rem Georgia,serif;color:#fff;margin-bottom:5px}
+.ax-processing p{margin:0;color:#cbb9b4;font-size:.82rem;line-height:1.68}
+.ax-processing-note{border-left-color:#7cbfd6}
+.ax-processing-note .ax-processing-mark{border-color:#7cbfd6;color:#9ed6e8;background:#20475b44}
+.ax-progress{display:flex;gap:6px;padding:0 22px;margin-top:-10px;margin-bottom:15px}
+.ax-progress span{height:4px;flex:1;border-radius:5px;background:#ffffff26}
+.ax-progress.is-active span{background:linear-gradient(90deg,#a72b1d,#e46a5d);animation:ax-progress-pulse 1.2s ease-in-out infinite alternate}
+.ax-progress.is-active span:nth-child(2){animation-delay:.2s}.ax-progress.is-active span:nth-child(3){animation-delay:.4s}
+@keyframes ax-progress-pulse{from{opacity:.35}to{opacity:1}}
+.ax-return-link{display:inline-flex;align-items:center;min-height:44px;color:#f1b1a8;text-decoration:underline;text-underline-offset:4px;font-size:.78rem;font-weight:750}
+.ax-feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:14px 0}
+.ax-feature-list>div{display:grid;gap:5px;padding:17px 0;border-bottom:1px solid #ffffff26}
+.ax-feature-list b{font:500 1.12rem Georgia,serif;color:#fff}
+.ax-feature-list span{font-size:.8rem;color:#c5b6b1;line-height:1.62}
+#install-processing .small{max-width:860px}
+.access-login{display:none!important}
+@media(max-width:680px){.ax-processing{grid-template-columns:42px minmax(0,1fr);padding:16px}.ax-processing-mark{width:40px;height:40px}.ax-feature-list{grid-template-columns:1fr}main>section.hero{display:block!important}}
+@media(prefers-reduced-motion:reduce){.ax-progress span,.ax-processing-mark{animation:none!important;transition:none!important}}
