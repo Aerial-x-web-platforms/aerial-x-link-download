@@ -60,6 +60,25 @@ html{scroll-snap-type:y mandatory;scroll-padding-top:var(--nav,70px);scroll-beha
 /* Performance: defer off-screen section painting and limit GPU-heavy glass effects. */
 @supports (content-visibility:auto){main>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 850px}}
 @media(max-width:760px),(hover:none){.glass-panel,.panel,.network-card,.cap,.step,.spec,.compat-card,.cpu-band{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}}
+
+/* AERIAL X LINK release artwork — distinct original phone/Earth WebP */
+body{
+  background-color:#080708;
+  background-image:
+    linear-gradient(180deg,rgba(8,7,8,.28) 0%,rgba(8,7,8,.60) 46%,rgba(8,7,8,.90) 100%),
+    radial-gradient(ellipse at 82% 16%,rgba(226,75,48,.19),transparent 40%),
+    url("assets/images/aerialx-link-release-bg.webp");
+  background-position:center top,center top,center top;
+  background-size:cover,cover,cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed,fixed,fixed;
+}
+@media(max-width:760px){
+  body{background-attachment:scroll,scroll,scroll;background-position:center top,center top,65% top}
+}
+/* Release details remain ordinary, immediately visible content: no forced full-screen slide snapping. */
+html{scroll-snap-type:none;scroll-behavior:smooth}
+main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
 </style>
 </head>
 <body>
