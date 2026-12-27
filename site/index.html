@@ -106,51 +106,33 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
       <a class="brand" href="https://aerial-x-web-platforms.github.io/aerial-x-web/" aria-label="AERIAL X homepage"><span class="mark">X</span><span>AERIAL X LINK</span></a>
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="release-nav" aria-label="Open navigation">☰</button>
       <nav class="nav" id="release-nav" aria-label="Main navigation">
-        <a href="#release">Release</a><a href="#compatibility">Compatibility</a><a href="#capabilities">Capabilities</a><a href="#access">Access</a>
-      <a href="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/">Sign in ↗</a></nav>
+        <a href="#release">Release</a><a href="#compatibility">Compatibility</a><a href="#install-processing">Installation status</a><a href="#capabilities">Capabilities</a>
+      </nav>
       <div class="top-status"><i class="dot"></i> Protected downloads unavailable</div>
     </header>
 
     <main>
-      <section class="release-windows" aria-label="Explore release information">
-<div class="window-heading"><div><span class="section-tag">RELEASE GUIDE</span><h2>Choose the information you need.</h2></div><p>Choose a topic to jump to the phone, Windows host, network or optional model requirements.</p></div>
-<div class="rail-controls"><span class="rail-hint">Release guide · select a card to jump to its full details</span><div><button class="rail-arrow" type="button" data-rail-prev aria-label="Previous release topic">←</button><button class="rail-arrow" type="button" data-rail-next aria-label="Next release topic">→</button></div></div>
-<div class="release-window-rail horizontal-rail" id="release-window-rail" tabindex="0" aria-label="Release information topics">
-<a class="release-window" href="#compatibility"><small>WINDOW 01 · ANDROID</small><b>Phone compatibility</b><span>Android 8.0 / API 26 minimum · 4 GB RAM minimum · ABI details</span><i>View Android details →</i></a>
-<a class="release-window" href="#desktop-host"><small>WINDOW 02 · WINDOWS</small><b>Desktop host requirements</b><span>Supported Windows releases · Docker Desktop · WSL 2 · memory and SSD guidance</span><i>View Windows host →</i></a>
-<a class="release-window" href="#network-pairing"><small>WINDOW 03 · CONNECTION</small><b>Network & pairing</b><span>Owner approval · separate permissions · local-network transfer guidance</span><i>View connection details →</i></a>
-<a class="release-window" href="#chase"><small>WINDOW 04 · OPTIONAL AI</small><b>CHASE model profile</b><span>Separate optional on-device model · RAM and host dependencies</span><i>View CHASE details →</i></a>
-</div>
+<section class="hero">
+  <div>
+    <div class="kicker">AERIAL X · Official LINK software distribution</div>
+    <h1>Official releases.<br><span>Verified installation.</span></h1>
+    <p class="intro">AERIAL X LINK is the Android companion for the AERIAL X V1 desktop Companion Workspace. This Release Centre publishes version details, supported Android requirements and installation processing status. It does not contain an account login window.</p>
+    <p class="small">To begin a new installation, scan the AERIAL X LINK installation QR inside the desktop Companion Workspace. The QR opens the main AERIAL X website, where User Account sign-in, account creation and verification take place.</p>
+    <a class="btn secondary" href="https://aerial-x-web-platforms.github.io/aerial-x-web/">Open main AERIAL X website ↗</a>
+  </div>
+  <aside class="hero-side"><div class="label">Installation flow</div><strong>Main website authentication → this Release Centre</strong><p>This page processes a short-lived, single-use authorization. It never asks for a second password.</p></aside>
 </section>
-<section class="quick-summary" aria-label="Release at a glance">
-        <div class="quick-item"><small>Current catalogue entry</small><strong>AERIAL X LINK · Version 1.1.0 / Build 101</strong><p>Android companion for the desktop Companion Workspace.</p></div>
-        <div class="quick-item"><small>Download status</small><strong>Protected downloads unavailable</strong><p>No public APK or checksum file.</p></div>
-        <div class="quick-item"><small>Next step</small><strong>Review compatibility</strong><p>Account verification and private release access are not active.</p></div>
-      </section>
-      <section class="hero">
-        <div>
-          <div class="kicker">AERIAL X · Official software distribution</div>
-          <h1>Built to<br>work <span>together.</span></h1>
-          <p class="intro">AERIAL X LINK is the Android companion for the desktop Companion Workspace. It is designed for owner-approved pairing and controlled file exchange; connecting a phone does not automatically authorise every operation.</p>
-        </div>
-        <aside class="hero-side">
-          <div class="label">Distribution centre</div>
-          <strong>One official place for releases.</strong>
-          <p>Release details, platform requirements and customer access information. This page does not expose private build files or transfer credentials.</p>
-        </aside>
-      </section>
-
-      <section class="release" id="release" aria-labelledby="release-heading">
+<section class="release" id="release" aria-labelledby="release-heading">
         <div class="release-main">
           <div class="section-tag">Current release · Android companion</div>
           <div class="release-name" id="release-heading">AERIAL X LINK</div>
           <div class="release-version">Version 1.1.0 <span aria-hidden="true">/</span> Build 101</div>
           <div class="pill-row"><span class="pill">Android</span><span class="pill">API 26+</span><span class="pill">HTTPS transport</span><span class="pill">Owner-approved pairing</span></div>
           <div class="download-state" role="status" aria-live="polite">
-            <b>Protected download service is not active yet</b>
-            <p>The release page is live, but customer authentication, entitlement checks and private file delivery have not been connected. No APK is being served from this public page.</p>
+            <b>Installation processing is waiting for an authorized request</b>
+            <p>Authentication happens on the main AERIAL X website. When a valid one-use installation grant arrives, this page sends it to the protected release service for verification. No APK is stored in this public site.</p>
           </div>
-          <div class="download-lock" role="note"><b>Download access is disabled</b><span>No APK or checksum is publicly downloadable. Access will only be enabled after the private service validates the customer account, entitlement and device compatibility.</span></div>
+          <div class="download-lock" role="note"><b>Protected download is not publicly exposed</b><span>A download is delivered only after the private service validates the account-bound grant, release availability and applicable compatibility checks.</span></div>
           <p class="small">This catalogue describes a debug/test build. A production release requires a separately signed build and verified release evidence.</p>
         </div>
         <aside class="release-aside">
@@ -166,9 +148,18 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
           </div>
         </aside>
       </section>
-
-      <div class="lower">
-        <section class="panel glass-panel" id="compatibility">
+<section class="glass-section" id="install-processing" aria-labelledby="processing-heading">
+  <div class="section-tag">02 / Secure installation processing</div>
+  <h2 id="processing-heading">Installation request status</h2>
+  <div class="ax-processing" role="status" aria-live="polite" aria-atomic="true">
+    <div class="ax-processing-mark" aria-hidden="true">↻</div>
+    <div><strong id="install-status-title">Waiting for an authorized installation request</strong><p id="install-status">Scan the AERIAL X LINK installation QR from Companion Workspace. The main website authenticates the User Account before sending a one-use grant here.</p></div>
+  </div>
+  <div id="install-progress" class="ax-progress" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="small" id="install-detail">This page does not expose APK files or reusable credentials. Invalid, expired or reused requests are rejected.</p>
+  <a class="ax-return-link" href="https://aerial-x-web-platforms.github.io/aerial-x-web/">Return to main AERIAL X website</a>
+</section>
+<section class="panel glass-panel" id="compatibility">
           <div class="section-tag">01 / Device compatibility</div>
           <h2>Android compatibility & package details.</h2>
           <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
@@ -251,82 +242,28 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
           <div class="validation-note"><b>Physical-device validation:</b> the available release evidence verifies the APK build and packaged ABIs, but does not identify a handset that completed an end-to-end test. No individual phone model is marked “tested” until that test is recorded.</div>
 
         </section>
-
-        <section class="panel glass-panel">
-          <div class="section-tag">02 / Optional on-device AI</div>
-          <h2>Optional CHASE model & desktop host.</h2>
-          <p>CHASE’s optional local language model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
-          <details class="tech-details" id="chase"><summary>CHASE optional on-device AI requirements</summary><div class="detail-body">
-          <div class="specs">
-            <div class="spec"><small>Total device RAM</small><strong>6 GB or more</strong><em>Recommended model profile</em></div>
-            <div class="spec"><small>Available RAM</small><strong>2 GB or more</strong><em>Free memory before loading the model</em></div>
-            <div class="spec"><small>Compute</small><strong>Android-compatible CPU</strong><em>Actual inference speed varies by chipset</em></div>
-            <div class="spec"><small>Model</small><strong>Optional download</strong><em>Not bundled into the base installer</em></div>
-          </div>
-          <p class="small">These are the current CHASE model target requirements, not a claim that all phones with 6 GB RAM will deliver the same speed.</p>
-          <div class="validation-note"><b>Desktop dependency:</b> CHASE requires the AERIAL X desktop application and its authenticated Companion services. AERIAL X LINK is the phone companion and cannot run the CHASE model by itself. The optional model is separate from the base APK; its size must be confirmed before a model download is offered.</div>
-          </div></details>
-          <details class="tech-details" id="desktop-host"><summary>Desktop host and self-hosted service requirements</summary><div class="detail-body"><div class="section-tag" style="margin-top:8px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
-          <p class="small">AERIAL X LINK pairs with the desktop Companion Workspace. CHASE and the self-hosted release service need a separate desktop host. These are Windows/Docker deployment requirements, not Android phone requirements.</p>
-          <div class="specs">
-            <div class="spec"><small>Windows host</small><strong>Supported Windows release</strong><em>Current Docker guidance lists Windows 10 Pro/Enterprise/Education 22H2 or Windows 11 23H2+; prefer a currently serviced Windows release</em></div>
-            <div class="spec"><small>Container runtime</small><strong>Docker Desktop + WSL 2</strong><em>WSL 2.1.5+, 64-bit CPU, virtualization and SLAT enabled</em></div>
-            <div class="spec"><small>System RAM</small><strong>8 GB minimum on Windows</strong><em>16 GB+ recommended when AERIAL X desktop and Supabase run together</em></div>
-            <div class="spec"><small>CPU</small><strong>2 cores minimum</strong><em>4+ cores recommended for a responsive full stack</em></div>
-            <div class="spec"><small>SSD capacity</small><strong>40 GB minimum</strong><em>80 GB+ free SSD space recommended for images, database and backups</em></div>
-            <div class="spec"><small>Linux Supabase baseline</small><strong>4 GB RAM / 2 cores</strong><em>Supabase's stack minimum on its own; Windows Docker host requirements are higher</em></div>
-          </div>
-          <div class="validation-note"><b>Host compatibility rule:</b> 4 GB Windows PCs, unsupported Windows builds, and systems without WSL 2/Docker are not supported for the full self-hosted Supabase stack. AERIAL X LINK alone is not a substitute for this desktop service.</div>
-          </div></details>
-
-        </section>
-      </div>
-
-      <section id="capabilities" class="glass-section">
-        <div class="section-tag">03 / Product capabilities</div>
-        <h2>Designed around clear device control.</h2>
-        <div class="capabilities">
-          <article class="cap"><small>01 · PAIRING</small><b>Temporary device pairing</b><p>Separate one-use pairing QR with expiry and verified account access.</p></article>
-          <article class="cap"><small>02 · FILES</small><b>Two-way file exchange</b><p>PC-to-phone and phone-to-PC transfers with integrity checks and owner approval.</p></article>
-          <article class="cap"><small>03 · TRANSFER</small><b>Short-lived transfer QR</b><p>Distinct file-transfer grants, separate from install and pairing QR codes.</p></article>
-          <article class="cap"><small>04 · SECURITY</small><b>Protected connections</b><p>HTTPS transport, certificate pinning and device-scoped permissions.</p></article>
-          <article class="cap"><small>05 · WORKSPACES</small><b>Account-aware workspaces</b><p>Workspace access follows the verified AERIAL X session and its permissions.</p></article>
-          <article class="cap"><small>06 · VOICE</small><b>Foreground voice tools</b><p>Visible user actions and operating-system permission prompts are required.</p></article>
-        </div>
-      </section>
-
-      
-      <section id="release-media" class="glass-section release-media">
-        <div class="section-tag">REAL PHOTOGRAPHY · CONNECTED TECHNOLOGY</div>
-        <h2>Technology behind connected devices.</h2>
-        <p class="release-media-intro">Real photographs of software teams, server infrastructure and network equipment. These images illustrate the wider technology environment; they are not screenshots of AERIAL X LINK.</p>
-        <div class="release-photo-grid">
-          <figure><img src="https://images.pexels.com/photos/6466141/pexels-photo-6466141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Server racks and network hardware in a data centre" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Server infrastructure · Sergei Starostin / Pexels</figcaption></figure>
-          <figure><img src="https://images.pexels.com/photos/37605911/pexels-photo-37605911/free-photo-of-it-technician-working-in-data-center-server-room.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="IT technician operating equipment in a server room" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>IT operations · panumas nikhomkhai / Pexels</figcaption></figure>
-          <figure><img src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Technology team collaborating at computers" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Team collaboration · cottonbro studio / Pexels</figcaption></figure>
-        </div>
-        <div class="release-video">
-          <div><div class="section-tag">WATCH · EXTERNAL INFRASTRUCTURE FEATURE</div><h3>Inside a modern cloud data centre.</h3><p>Official Oracle infrastructure footage. This is an external data-centre explainer, not an AERIAL X LINK installation or product demonstration.</p><a href="https://www.youtube.com/watch?v=2L5fXL3Ht2Y" target="_blank" rel="noopener noreferrer">Open the original video ↗</a></div>
-          <div class="release-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2L5fXL3Ht2Y?rel=0" title="Oracle video showing the engineering of a modern cloud data centre" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-        </div>
-        <p class="release-media-credit">Photo sources: <a href="https://www.pexels.com/photo/network-servers-on-an-enclosure-6466141/" target="_blank" rel="noopener noreferrer">Sergei Starostin / Pexels</a>, <a href="https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/" target="_blank" rel="noopener noreferrer">panumas nikhomkhai / Pexels</a>, <a href="https://www.pexels.com/photo/men-sitting-at-the-desks-in-an-office-and-using-computers-6804068/" target="_blank" rel="noopener noreferrer">cottonbro studio / Pexels</a>.</p>
-      </section>
-
-      <section id="access" class="glass-section">
-        <div class="section-tag">04 / Customer access</div>
-        <h2>How protected downloads will work.</h2>
-        <div class="steps">
-          <div class="step"><b>Verify your account</b><p>Sign in through the official AERIAL X identity service.</p></div>
-          <div class="step"><b>Check release access</b><p>The private service checks the verified account, current entitlement and release availability.</p></div>
-          <div class="step"><b>Check your device</b><p>Android version, packaged ABI and applicable device requirements are checked. If a requirement cannot be verified, access must fail closed.</p></div>
-          <div class="step"><b>Receive a secure grant</b><p>A short-lived, single-use grant is issued only after all checks pass; the private service redeems it before streaming a protected file.</p></div>
-        </div>
-      
-        <div class="access-login">
-          <div><b>Preview protected AERIAL X services</b><p>Sign in with your existing AERIAL X account. Release downloads remain unavailable until the private service completes its own acceptance checks.</p></div>
-          <a href="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/">Sign in to AERIAL X ↗</a>
-        </div></section>
-    </main>
+<section class="glass-section" id="capabilities">
+  <div class="section-tag">03 / AERIAL X LINK capabilities</div>
+  <h2>Connect with clear device control.</h2>
+  <div class="ax-feature-list">
+    <div><b>Owner-approved pairing</b><span>Pairing uses its own separate one-use device QR, distinct from the installation QR.</span></div>
+    <div><b>Two-way file exchange</b><span>PC-to-phone and phone-to-PC transfers with integrity checks and explicit permission.</span></div>
+    <div><b>Separate transfer authorization</b><span>File-transfer grants remain separate from installation and pairing grants.</span></div>
+    <div><b>Protected connections</b><span>HTTPS transport, verified account sessions and device-scoped permissions.</span></div>
+  </div>
+</section>
+<section class="glass-section" id="access">
+  <div class="section-tag">04 / How installation works</div>
+  <h2>One account check. One protected release handoff.</h2>
+  <div class="steps">
+    <div class="step"><b>Scan the LINK installation QR</b><p>Use the dedicated installation QR inside Companion Workspace. It opens the main AERIAL X website.</p></div>
+    <div class="step"><b>Authenticate on the main website</b><p>Sign in or create a User Account and complete the required verification step.</p></div>
+    <div class="step"><b>Verify installation access</b><p>The protected service checks the account session, release entitlement and configured compatibility rules.</p></div>
+    <div class="step"><b>Process the one-use grant</b><p>This Release Centre redeems the temporary grant through the protected API before a private APK can be streamed.</p></div>
+  </div>
+  <div class="ax-processing ax-processing-note"><div class="ax-processing-mark" aria-hidden="true">i</div><div><strong>No login window on this website</strong><p>All account creation, password recovery and authentication are handled on the main AERIAL X website. This Release Centre only processes authorized installation requests.</p></div></div>
+</section>
+</main>
 
     <footer class="foot">
       <span>AERIAL X · Official Release Centre</span>
