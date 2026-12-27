@@ -1,0 +1,30 @@
+
+/* Stage 16 release catalogue redesign: natural vertical reading, responsive topic grid, no horizontal rails. */
+html{scroll-snap-type:none!important;scroll-behavior:smooth;max-width:100%}
+body{max-width:100%;overflow-x:clip!important}
+main>section{min-height:0!important;scroll-snap-align:none!important;scroll-snap-stop:normal!important;display:block!important;padding:clamp(42px,6vw,82px) 0!important}
+main>section.release-windows{padding-top:24px!important}
+.release-window-rail,.release-window-rail.horizontal-rail{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;overflow:visible!important;overscroll-behavior:auto!important;scroll-snap-type:none!important;scroll-padding:0!important;padding:0!important;scrollbar-width:none!important}
+.release-window{min-width:0!important;width:auto!important;flex:initial!important;scroll-snap-align:none!important;min-height:190px}
+.rail-controls,.ax-release-controls,.ax-release-reading{display:none!important}
+.release-media{margin:36px 0}
+.release-media-intro{max-width:760px;color:#c8b9b5;line-height:1.75}
+.release-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.release-photo-grid figure{margin:0;min-width:0;overflow:hidden;border:1px solid #ffffff22;border-radius:15px;background:#0d0b0c}
+.release-photo-grid img{display:block;width:100%;height:230px;object-fit:cover}
+.release-photo-grid figcaption{padding:12px 14px;color:#d8c6c1;font-size:.72rem;line-height:1.5}
+.release-video{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:22px;align-items:center;margin-top:26px;padding:clamp(18px,3vw,28px);border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(140deg,#25171a,#0d1118)}
+.release-video h3{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.1;margin:10px 0}
+.release-video p{color:#c8b9b5;font-size:.82rem;line-height:1.7}
+.release-video a,.release-media-credit a{color:#f2b0a6;text-underline-offset:3px}
+.release-video-frame{aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff26;border-radius:12px;background:#000}
+.release-video-frame iframe{display:block;width:100%;height:100%;border:0}
+.release-media-credit{margin:14px 0 0;color:#9f9695;font-size:.68rem;line-height:1.7}
+.access-login{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px;padding:20px;border:1px solid #ffffff26;border-radius:14px;background:#ffffff08}
+.access-login p{margin:5px 0 0;color:#c7b9b5;font-size:.78rem;line-height:1.6}
+.access-login a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border-radius:9px;background:linear-gradient(135deg,#b31333,#8b1129);border:1px solid #f05b7960;color:#fff;text-decoration:none;font-weight:800;font-size:.78rem}
+@media(max-width:1000px){.release-window-rail,.release-window-rail.horizontal-rail{grid-template-columns:repeat(2,minmax(0,1fr))!important}.release-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.release-window-rail,.release-window-rail.horizontal-rail{grid-template-columns:1fr!important}.release-photo-grid{grid-template-columns:1fr}.release-photo-grid img{height:230px}.release-video{grid-template-columns:1fr}.access-login{align-items:stretch}.access-login a{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+main>section#compatibility{overflow:visible!important;overscroll-behavior:auto!important}

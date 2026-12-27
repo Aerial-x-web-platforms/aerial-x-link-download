@@ -97,6 +97,7 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 </style>
+<link rel="stylesheet" href="../assets/css/release-experience.css">
 </head>
 <body>
   <a class="skip" href="#release">Skip to release information</a>
@@ -112,8 +113,8 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
 
     <main>
       <section class="release-windows" aria-label="Explore release information">
-<div class="window-heading"><div><span class="section-tag">RELEASE GUIDE</span><h2>Choose the information you need.</h2></div><p>Swipe between the phone, Windows host, network and optional model requirements.</p></div>
-<div class="rail-controls"><span class="rail-hint">Horizontal guide · select a card to jump to its full details</span><div><button class="rail-arrow" type="button" data-rail-prev aria-label="Previous release topic">←</button><button class="rail-arrow" type="button" data-rail-next aria-label="Next release topic">→</button></div></div>
+<div class="window-heading"><div><span class="section-tag">RELEASE GUIDE</span><h2>Choose the information you need.</h2></div><p>Choose a topic to jump to the phone, Windows host, network or optional model requirements.</p></div>
+<div class="rail-controls"><span class="rail-hint">Release guide · select a card to jump to its full details</span><div><button class="rail-arrow" type="button" data-rail-prev aria-label="Previous release topic">←</button><button class="rail-arrow" type="button" data-rail-next aria-label="Next release topic">→</button></div></div>
 <div class="release-window-rail horizontal-rail" id="release-window-rail" tabindex="0" aria-label="Release information topics">
 <a class="release-window" href="#compatibility"><small>WINDOW 01 · ANDROID</small><b>Phone compatibility</b><span>Android 8.0 / API 26 minimum · 4 GB RAM minimum · ABI details</span><i>View Android details →</i></a>
 <a class="release-window" href="#desktop-host"><small>WINDOW 02 · WINDOWS</small><b>Desktop host requirements</b><span>Supported Windows releases · Docker Desktop · WSL 2 · memory and SSD guidance</span><i>View Windows host →</i></a>
@@ -294,6 +295,23 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
         </div>
       </section>
 
+      
+      <section id="release-media" class="glass-section release-media">
+        <div class="section-tag">REAL PHOTOGRAPHY · CONNECTED TECHNOLOGY</div>
+        <h2>Technology behind connected devices.</h2>
+        <p class="release-media-intro">Real photographs of software teams, server infrastructure and network equipment. These images illustrate the wider technology environment; they are not screenshots of AERIAL X LINK.</p>
+        <div class="release-photo-grid">
+          <figure><img src="https://images.pexels.com/photos/6466141/pexels-photo-6466141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Server racks and network hardware in a data centre" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Server infrastructure · Sergei Starostin / Pexels</figcaption></figure>
+          <figure><img src="https://images.pexels.com/photos/37605911/pexels-photo-37605911/free-photo-of-it-technician-working-in-data-center-server-room.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="IT technician operating equipment in a server room" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>IT operations · panumas nikhomkhai / Pexels</figcaption></figure>
+          <figure><img src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Technology team collaborating at computers" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Team collaboration · cottonbro studio / Pexels</figcaption></figure>
+        </div>
+        <div class="release-video">
+          <div><div class="section-tag">WATCH · EXTERNAL INFRASTRUCTURE FEATURE</div><h3>Inside a modern cloud data centre.</h3><p>Official Oracle infrastructure footage. This is an external data-centre explainer, not an AERIAL X LINK installation or product demonstration.</p><a href="https://www.youtube.com/watch?v=2L5fXL3Ht2Y" target="_blank" rel="noopener noreferrer">Open the original video ↗</a></div>
+          <div class="release-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2L5fXL3Ht2Y?rel=0" title="Oracle video showing the engineering of a modern cloud data centre" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        </div>
+        <p class="release-media-credit">Photo sources: <a href="https://www.pexels.com/photo/network-servers-on-an-enclosure-6466141/" target="_blank" rel="noopener noreferrer">Sergei Starostin / Pexels</a>, <a href="https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/" target="_blank" rel="noopener noreferrer">panumas nikhomkhai / Pexels</a>, <a href="https://www.pexels.com/photo/men-sitting-at-the-desks-in-an-office-and-using-computers-6804068/" target="_blank" rel="noopener noreferrer">cottonbro studio / Pexels</a>.</p>
+      </section>
+
       <section id="access" class="glass-section">
         <div class="section-tag">04 / Customer access</div>
         <h2>How protected downloads will work.</h2>
@@ -303,7 +321,11 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
           <div class="step"><b>Check your device</b><p>Android version, packaged ABI and applicable device requirements are checked. If a requirement cannot be verified, access must fail closed.</p></div>
           <div class="step"><b>Receive a secure grant</b><p>A short-lived, single-use grant is issued only after all checks pass; the private service redeems it before streaming a protected file.</p></div>
         </div>
-      </section>
+      
+        <div class="access-login">
+          <div><b>Preview protected AERIAL X services</b><p>Sign in with your existing AERIAL X account. Release downloads remain unavailable until the private service completes its own acceptance checks.</p></div>
+          <a href="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/">Sign in to AERIAL X ↗</a>
+        </div></section>
     </main>
 
     <footer class="foot">
@@ -316,7 +338,7 @@ main>section{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
 (function(){
  const nav=document.getElementById('release-nav'),toggle=document.getElementById('menu-toggle');
  if(toggle&&nav){const links=[...nav.querySelectorAll('a')];const close=()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');toggle.focus();};toggle.addEventListener('click',()=>{const open=!nav.classList.contains('open');nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(open)links[0]?.focus();});links.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');}));document.addEventListener('keydown',e=>{if(!nav.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){const items=[toggle,...links],first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});}
- document.querySelectorAll('.rail-controls').forEach(controls=>{const shell=controls.parentElement,rail=shell.querySelector('.horizontal-rail');if(!rail)return;const step=()=>Math.max(240,Math.round(rail.clientWidth*.78));controls.querySelector('[data-rail-prev]')?.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));controls.querySelector('[data-rail-next]')?.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));});
+ // Release topic cards use responsive grids; no horizontal rail handlers remain.
  const search=document.getElementById('chipset-search'),groups=document.getElementById('cpu-groups'),status=document.getElementById('cpu-results');
  if(search&&groups){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let shown=0;groups.querySelectorAll('.cpu-band').forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});if(status)status.textContent=q?(shown+' manufacturer group(s) match your search.'):'';});}
  document.querySelectorAll('.tech-details,.cpu-accordion').forEach((details,i)=>{const summary=details.querySelector(':scope > summary'),body=details.querySelector('.detail-body')||details.querySelector('.cpu-groups');if(summary&&body){if(!body.id)body.id='release-disclosure-'+(i+1);summary.setAttribute('aria-controls',body.id);summary.setAttribute('aria-expanded',String(details.open));details.addEventListener('toggle',()=>summary.setAttribute('aria-expanded',String(details.open)));}});
