@@ -29,7 +29,7 @@ Do not put release files in this repository's Pages artifact, a public GitHub Re
 ## AERIAL X LINK 1.1.0 compatibility policy
 
 - App version: 1.1.0 (version code 101).
-- Minimum Android version declared by the APK: Android 8.0 / API 26.
+- Minimum Android version declared by the APK: Android 10 / API 29.
 - Base LINK companion profile: 4 GB physical RAM minimum.
 - Optional CHASE on-device model profile: 6 GB total RAM and at least 2 GB available RAM before model loading.
 - CHASE model files are separate from the base APK; publish their verified download size and storage requirement before enabling that download.
