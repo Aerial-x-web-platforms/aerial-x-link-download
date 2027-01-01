@@ -479,3 +479,45 @@ html[data-theme="light"] .ax-link-brand-top strong{color:#f4f8ff!important}
  .ax-link-brand-top strong{font-size:16px}
  .ax-link-brand-copy>small{font-size:8px!important;letter-spacing:.12em!important}
 }
+
+/* Release Centre interaction ripple — independent from the main homepage. */
+.release-ripple-host{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+.release-ripple{
+  position:absolute;
+  z-index:8;
+  pointer-events:none;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  border:2px solid rgba(83,216,255,.88);
+  box-shadow:0 0 14px rgba(83,216,255,.22),inset 0 0 10px rgba(244,126,175,.18);
+  transform:translate(-50%,-50%) scale(.15);
+  animation:release-water-ripple .68s ease-out forwards;
+  mix-blend-mode:screen;
+}
+.release-ripple::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border:1px solid rgba(244,126,175,.72);
+  border-radius:50%;
+  opacity:.58;
+  transform:scale(.55);
+  animation:release-water-echo .78s ease-out .06s forwards;
+}
+@keyframes release-water-ripple{
+  0%{opacity:.82;transform:translate(-50%,-50%) scale(.15)}
+  72%{opacity:.42}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(15)}
+}
+@keyframes release-water-echo{
+  0%{opacity:.58;transform:scale(.55)}
+  100%{opacity:0;transform:scale(15)}
+}
+@media(prefers-reduced-motion:reduce){
+  .release-ripple,.release-ripple::after{display:none!important;animation:none!important}
+}
