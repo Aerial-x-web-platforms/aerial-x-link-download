@@ -479,3 +479,51 @@ html[data-theme="light"] .ax-link-brand-top strong{color:#f4f8ff!important}
  .ax-link-brand-top strong{font-size:16px}
  .ax-link-brand-copy>small{font-size:8px!important;letter-spacing:.12em!important}
 }
+
+/* AERIAL X LINK Release Centre — ambient water ripple backdrop.
+   The homepage stylesheet is separate and is intentionally untouched. */
+.release-backdrop{isolation:isolate}
+.release-backdrop-layer{z-index:0}
+.release-backdrop::before{
+  content:"";
+  position:absolute;
+  inset:34% -14% -22%;
+  z-index:1;
+  pointer-events:none;
+  background:
+    repeating-radial-gradient(
+      ellipse at 50% 100%,
+      transparent 0 22px,
+      rgba(83,220,255,.15) 23px 24px,
+      transparent 25px 46px
+    ),
+    radial-gradient(ellipse at 50% 100%,rgba(83,220,255,.10),transparent 68%);
+  mix-blend-mode:screen;
+  opacity:.26;
+  transform-origin:50% 100%;
+  will-change:transform,opacity;
+  animation:ax-release-water-ripple 17s cubic-bezier(.2,.6,.2,1) infinite;
+}
+.release-backdrop::after{z-index:2;pointer-events:none}
+@keyframes ax-release-water-ripple{
+  0%,100%{transform:scale(.94);opacity:.14}
+  50%{transform:scale(1.08);opacity:.34}
+}
+html[data-theme="light"] .release-backdrop::before{
+  mix-blend-mode:multiply;
+  background:
+    repeating-radial-gradient(
+      ellipse at 50% 100%,
+      transparent 0 22px,
+      rgba(25,117,190,.12) 23px 24px,
+      transparent 25px 46px
+    ),
+    radial-gradient(ellipse at 50% 100%,rgba(25,117,190,.08),transparent 68%);
+  opacity:.17;
+}
+@media(max-width:760px){
+  .release-backdrop::before{inset:44% -24% -16%;opacity:.16}
+}
+@media(prefers-reduced-motion:reduce){
+  .release-backdrop::before{animation:none!important;opacity:.18;will-change:auto}
+}
