@@ -1,0 +1,46 @@
+name: Validate AERIAL X LINK Release Centre ripple
+
+on:
+  push:
+    branches: [fix/release-centre-ripple-20270101]
+    paths:
+      - "site/index.html"
+      - "site/assets/css/aerialx-glass-theme.css"
+      - "site/assets/js/release-visuals.js"
+      - ".github/workflows/release-ripple-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  release-ripple:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Parse Release Centre JavaScript
+        run: node --check site/assets/js/release-visuals.js
+      - name: Check Release Centre ripple contract
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("site/index.html", "utf8");
+          const js = fs.readFileSync("site/assets/js/release-visuals.js", "utf8");
+          const css = fs.readFileSync("site/assets/css/aerialx-glass-theme.css", "utf8");
+          const pages = fs.readFileSync(".github/workflows/pages.yml", "utf8");
+          assert.ok(html.includes('href="assets/css/aerialx-glass-theme.css"'), "Release Centre ripple stylesheet must be loaded");
+          assert.ok(html.includes('src="assets/js/release-visuals.js"'), "Release Centre visual script must be loaded");
+          assert.ok(js.includes("releaseRippleTargets") && js.includes('addEventListener("pointerdown"'), "pointer-positioned ripple handler missing");
+          assert.ok(js.includes("prefers-reduced-motion: reduce"), "reduced-motion preference is not checked");
+          assert.ok(js.includes("input,select,textarea,[disabled]"), "form and disabled controls are not excluded");
+          assert.ok(css.includes(".release-ripple-host") && css.includes(".release-ripple::after"), "ripple ring and echo styling missing");
+          assert.ok(css.includes("@keyframes release-water-ripple") && css.includes("@keyframes release-water-echo"), "ripple animations missing");
+          assert.ok(css.includes("@media(prefers-reduced-motion:reduce)"), "reduced-motion CSS fallback missing");
+          assert.match(pages, /branches:\s*\[main\]/, "Pages deployment must remain restricted to main");
+          console.log("Release Centre ripple contract passed; Pages deployment remains main-only.");
+          NODE
