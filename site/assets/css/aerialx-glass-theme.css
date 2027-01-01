@@ -21,3 +21,461 @@ html[data-theme="light"]{color-scheme:light;--ax-line:rgba(31,111,177,.25)}html[
 html[data-theme="light"] .language-select{background:#f5faff;color:#0d2038}
 @media(max-width:760px){.language-select{min-height:48px;display:inline-flex}}
 html[data-theme="light"] .release-backdrop:after{background:linear-gradient(180deg,rgba(231,243,255,.32),rgba(234,243,251,.6)),radial-gradient(ellipse at 78% 14%,rgba(0,130,255,.12),transparent 44%)}
+
+/* 60-adjustment release presentation layer. Existing release data/markup and gates stay authoritative. */
+:root{--release-glass:rgba(8,22,55,.38);--release-glass-border:rgba(90,190,255,.38)}
+html,body{max-width:100%;overflow-x:clip}
+.bar,.hero-side,.quick-item,.release,.panel,.spec,.cpu-band,.network-card,.cap,.step,.tech-details,.download-state,.download-lock,.validation-note,.glass-section,.pair-step,.chase-hardware,.release-feature,.release-window{
+  border:1px solid var(--release-glass-border)!important;border-radius:18px!important;background:rgba(8,22,55,.38)!important;backdrop-filter:blur(18px) saturate(140%)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+}
+.bar{background:rgba(8,22,55,.68)!important}
+.mark{display:none!important}
+.brand-mark-svg{width:42px;height:42px;display:block;object-fit:contain;flex:none}
+h1,h2,h3,h4,.release-name,.hero-side strong,.quick-item strong,.download-lock b{font-weight:900!important;color:#fff!important}
+h1{font-family:Inter,system-ui,sans-serif;letter-spacing:-.05em}
+h2{font-size:clamp(1.55rem,3vw,2.2rem)!important;letter-spacing:-.035em}
+h3{font-size:20px!important}
+p,.intro,.hero-side p,.quick-item p,.release-version,.small,.meta,.spec em,.pair-step-copy p,.cap p,.step p,.chase-hardware>span,.status-foot,.release-media-intro,.validation-note{font-size:15px!important;font-weight:650!important;line-height:1.62}
+.kicker,.section-tag,.hero-side .label,.quick-item small,.spec small,.cpu-band h3,.network-card small,.cap small,.pair-step-copy small,.chase-hardware>small{font-size:14px!important;font-weight:900!important;letter-spacing:.1em}
+.nav,.nav a{font-size:15px!important;font-weight:850!important;color:#f1f7ff}
+.nav a[aria-current=location],.nav a:hover{border-bottom:3px solid #e32643;color:white}
+.header-signin,.header-search,.theme-toggle,.language-select,.status-action,.access-login a,.menu-toggle,.rail-arrow,.cpu-filter button,.ax-release-controls button,.release-window{
+ border:1px solid var(--release-glass-border)!important;border-radius:14px!important;background:rgba(8,22,55,.48)!important;color:#fff!important;backdrop-filter:blur(18px) saturate(140%)!important;font-size:15px!important;font-weight:850!important;min-height:48px
+}
+.status-action,.access-login a{background:rgba(184,22,52,.44)!important;border-color:rgba(255,96,125,.72)!important;color:#fff!important}
+.download-lock{display:grid;gap:9px;background:rgba(8,22,55,.48)!important;padding:16px!important}
+.download-lock b{font-size:18px!important}
+.download-lock span{font-size:15px!important;font-weight:700!important;color:#eef5fc!important}
+.ax-login-required{min-height:52px;width:100%;padding:10px 15px;border:1px solid rgba(255,104,133,.7);border-radius:14px;background:rgba(184,22,52,.38);color:#fff;font-size:16px;font-weight:900;cursor:not-allowed;opacity:1}
+.specs{gap:1px;background:rgba(90,190,255,.2)!important}
+.spec{background:rgba(8,22,55,.42)!important;padding:15px!important}
+.spec strong,.meta strong,.network-card b,.cap b,.step b{font-size:17px!important;font-weight:900!important}
+.meta{padding:11px 0!important;border-color:rgba(90,190,255,.28)!important}
+.cpu-accordion summary,.tech-details summary{font-size:16px!important;font-weight:900!important;color:#fff!important;min-height:52px}
+.cpu-band li{font-size:14px!important;font-weight:750!important;color:#f1f6fc!important;background:rgba(8,22,55,.5)!important;border:1px solid rgba(90,190,255,.24)!important;border-radius:10px!important;padding:9px!important}
+.cpu-search{min-height:50px!important;width:100%;padding:10px 14px;border:1px solid var(--release-glass-border)!important;border-radius:13px!important;background:rgba(8,22,55,.5)!important;color:#fff!important;font-size:15px!important}
+.cpu-note{font-size:15px!important;font-weight:650!important}
+.pair-step-copy{padding:16px!important}
+.pair-step-copy b{font-size:20px!important;font-weight:900!important;color:#fff!important}
+.pair-step-copy small{font-size:14px!important;color:#80d0ff!important}
+.pairing-steps{gap:13px!important}
+.pair-step{overflow:hidden}
+.ax-step-icon{display:grid;place-items:center;width:42px;height:42px;margin:14px 14px 0;border:1px solid var(--release-glass-border);border-radius:50%;background:rgba(8,22,55,.58);color:#fff;font-size:20px;font-weight:900}
+.rotation-dots{display:none!important}
+.visual-rotator img{filter:none!important;backdrop-filter:none!important;object-fit:cover}
+.visual-rotator{background:linear-gradient(135deg,rgba(8,22,55,.98),rgba(20,50,85,.8))!important}
+.ax-image-fallback{display:grid!important;place-items:center;min-height:150px;background:linear-gradient(135deg,rgba(8,22,55,.98),rgba(18,45,78,.86));color:#8ed5ff;font-size:32px;font-weight:900}
+.ax-image-fallback:after{content:"AERIAL X";display:block;font-size:13px;color:#eff7ff;letter-spacing:.16em}
+.release-feature{position:relative;isolation:isolate}
+.release-feature:before{background:linear-gradient(180deg,rgba(0,10,25,.12),rgba(0,10,25,.82))!important}
+.release-feature b{font-size:24px!important;font-weight:900!important}
+.release-feature span{font-size:15px!important;font-weight:700!important;color:#f1f6fc!important}
+.cap>small,.cap>b,.cap>p,.step>b,.step>p{font-weight:800}
+.cap> b,.download-step b{font-size:20px!important}
+.step:before{font-size:15px!important;font-weight:950!important}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #ff5d7c!important;outline-offset:3px!important}
+button,.nav a,.header-tools a,.menu-toggle{min-height:48px}
+html[data-theme="light"]{color-scheme:light;--release-glass:rgba(247,251,255,.78);--release-glass-border:rgba(40,135,200,.35)}
+html[data-theme="light"] body{color:#132b45}
+html[data-theme="light"] .bar,html[data-theme="light"] .hero-side,html[data-theme="light"] .quick-item,html[data-theme="light"] .release,html[data-theme="light"] .panel,html[data-theme="light"] .spec,html[data-theme="light"] .cpu-band,html[data-theme="light"] .network-card,html[data-theme="light"] .cap,html[data-theme="light"] .step,html[data-theme="light"] .tech-details,html[data-theme="light"] .download-state,html[data-theme="light"] .download-lock,html[data-theme="light"] .validation-note,html[data-theme="light"] .glass-section,html[data-theme="light"] .pair-step,html[data-theme="light"] .chase-hardware,html[data-theme="light"] .release-feature,html[data-theme="light"] .release-window{background:rgba(247,251,255,.84)!important;color:#132b45}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] .release-name,html[data-theme="light"] .hero-side strong,html[data-theme="light"] .quick-item strong,html[data-theme="light"] .download-lock b,html[data-theme="light"] .pair-step-copy b,html[data-theme="light"] .network-card b,html[data-theme="light"] .cap b{color:#132b45!important}
+html[data-theme="light"] p,html[data-theme="light"] .intro,html[data-theme="light"] .hero-side p,html[data-theme="light"] .quick-item p,html[data-theme="light"] .small,html[data-theme="light"] .meta,html[data-theme="light"] .spec em,html[data-theme="light"] .pair-step-copy p,html[data-theme="light"] .cap p,html[data-theme="light"] .step p{color:#294964!important}
+html[data-theme="light"] .nav,html[data-theme="light"] .nav a,html[data-theme="light"] .header-tools a,html[data-theme="light"] .theme-toggle,html[data-theme="light"] .language-select{color:#193650!important}
+html[data-theme="light"] .cpu-band li,html[data-theme="light"] .cpu-search{background:rgba(255,255,255,.88)!important;color:#17344f!important}
+@media(max-width:760px){.pairing-steps,.capabilities,.chase-hardware-grid,.steps,.release-feature-banners{grid-template-columns:1fr!important}.frame{width:calc(100% - 20px)!important}.hero{grid-template-columns:1fr!important}.quick-summary{grid-template-columns:1fr 1fr}.quick-item:first-child{grid-column:1/-1}.release-feature-banners .release-feature:last-child{grid-column:auto}.release-main,.release-aside,.panel{padding:18px 14px!important}}
+@media(max-width:390px){.frame{width:calc(100% - 16px)!important}.quick-summary{grid-template-columns:1fr}.quick-item:first-child{grid-column:auto}.nav a{font-size:15px!important}.cpu-band ul{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.foot{width:min(1180px,calc(100% - 40px));margin:34px auto 18px;padding:22px 24px;display:grid;grid-template-columns:minmax(160px,.8fr) minmax(260px,2fr) minmax(140px,.6fr);gap:20px;align-items:start;border:1px solid var(--release-glass-border);border-radius:18px;background:rgba(8,22,55,.48);backdrop-filter:blur(18px) saturate(140%)}
+.release-footer-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-height:48px;font-size:16px}
+.release-footer-brand img{width:38px;height:38px;object-fit:contain}
+.release-footer-brand span{display:grid;gap:3px}
+.release-footer-brand b{font-size:15px;font-weight:950}
+.release-footer-brand small,.release-footer-copy,.release-footer-social small{font-size:12px;font-weight:700;color:#d4e5f4}
+.release-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}
+.release-footer-links a{display:inline-flex;align-items:center;min-height:48px;color:#edf5fc;font-size:14px;font-weight:800}
+.release-footer-social{display:grid;gap:8px;font-size:14px;font-weight:900}
+.release-footer-social>div{display:flex;gap:7px}
+.release-footer-social span{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--release-glass-border);border-radius:50%;background:rgba(8,22,55,.56);font-weight:900}
+.release-footer-copy{grid-column:1/-1;text-align:right;padding-top:8px;border-top:1px solid rgba(90,190,255,.24)}
+.release-cookie-banner{position:fixed;z-index:100;left:12px;right:12px;bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 13px;border:1px solid var(--release-glass-border);border-radius:16px;background:rgba(8,22,55,.94);box-shadow:0 12px 30px #0006;backdrop-filter:blur(18px) saturate(140%)}
+.release-cookie-banner[hidden]{display:none!important}
+.release-cookie-banner p{font-size:14px!important;font-weight:750!important;margin:0;color:#f3f8ff}
+.release-cookie-banner>div{display:flex;gap:7px;flex-wrap:wrap}
+.release-cookie-banner button,.release-cookie-settings button,.release-back-top{min-height:48px;min-width:48px;padding:7px 13px;border:1px solid var(--release-glass-border);border-radius:12px;background:rgba(8,22,55,.58);color:white;font-size:14px;font-weight:850}
+.release-cookie-settings{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px;background:#020918b8}
+.release-cookie-settings-panel{width:min(560px,100%);padding:22px;border:1px solid var(--release-glass-border);border-radius:18px;background:rgba(8,22,55,.96);color:white}
+.release-cookie-settings-panel h2{font-size:22px!important}
+.release-cookie-settings-panel p{font-size:15px!important}
+.release-back-top{position:fixed;right:16px;bottom:16px;z-index:75;width:52px;height:52px;display:grid;place-items:center;font-size:22px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+.release-back-top.is-visible{opacity:1;pointer-events:auto;transform:none}
+.pair-step.is-pressed,.cap.is-pressed,.chase-hardware.is-pressed,.release-feature.is-pressed,.download-step.is-pressed{transform:scale(.99)}
+.cpu-results{min-height:20px;font-size:14px!important;font-weight:800;color:#dceeff}
+html[data-theme="light"] .foot,html[data-theme="light"] .release-cookie-banner,html[data-theme="light"] .release-cookie-settings-panel{background:rgba(247,251,255,.94);color:#193650}
+html[data-theme="light"] .release-footer-brand,html[data-theme="light"] .release-footer-links a,html[data-theme="light"] .release-cookie-banner p{color:#193650}
+html[data-theme="light"] .release-footer-brand small,html[data-theme="light"] .release-footer-copy,html[data-theme="light"] .release-footer-social small{color:#35536d}
+@media(max-width:760px){.foot{grid-template-columns:1fr;gap:14px;width:calc(100% - 18px);padding:17px}.release-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}.release-footer-copy{text-align:left}.release-cookie-banner{left:8px;right:8px;bottom:8px;display:block}.release-cookie-banner>div{margin-top:7px}.release-cookie-banner button{min-height:48px;flex:1}.release-back-top{right:12px;bottom:calc(12px + 80px)}}
+@media(prefers-reduced-motion:reduce){.release-back-top{transition:none}}
+
+button{min-height:48px}
+.nav a,.header-tools a,.release-footer-links a{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:7px 9px}
+
+.foot a{display:inline-flex;align-items:center;min-width:48px;min-height:48px;padding:7px 9px}
+
+/* 390px Release header: constrain the longest native language option. */
+@media(max-width:480px){
+ .header-tools{min-width:0!important;max-width:100%!important;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+ .header-tools .language-select{width:76px!important;min-width:52px!important;max-width:76px!important;flex:0 0 76px!important;box-sizing:border-box;padding-inline:6px;font-size:.65rem}
+ .header-tools .version-chip{flex:0 1 auto;min-width:0}
+ .header-tools .header-signin,.header-tools .theme-toggle{flex:0 1 auto;min-width:48px}
+}
+
+/* Readable lockup text and dark base behind transparent release panels. */
+body{background-color:#071126!important}
+.brand-word small{color:#ffffff!important}
+
+
+/* Final light-theme contrast override: apply after dark glass base declarations. */
+html[data-theme="light"] body{background:#eaf3fb!important;color:#132b45!important}
+html[data-theme="light"] .brand,html[data-theme="light"] .brand>span{color:#132b45!important}
+html[data-theme="light"] .header-signin,html[data-theme="light"] .header-search,html[data-theme="light"] .theme-toggle,html[data-theme="light"] .language-select{background:#f6faff!important;color:#112b45!important;border-color:#52718e!important}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3{color:#0f2942!important}
+html[data-theme="light"] .intro,html[data-theme="light"] .section-intro,html[data-theme="light"] .meta span{color:#294761!important}
+html[data-theme="light"] .release-aside>.section-tag,html[data-theme="light"] .section-tag,html[data-theme="light"] .kicker{color:#155d87!important}
+html[data-theme="light"] .status-lock{color:#593900!important;background:#fff0c8!important;border-color:#9e6c1c!important}
+html[data-theme="light"] .status-panel .label,html[data-theme="light"] .label{color:#604000!important}
+html[data-theme="light"] .status-warning{color:#684000!important}
+html[data-theme="light"] .status-panel strong{color:#142e48!important}
+html[data-theme="light"] .status-row span{color:#34536d!important}
+html[data-theme="light"] .status-row b{color:#132b45!important}
+html[data-theme="light"] .brand-word small{color:#294761!important}
+
+
+
+/* Light-theme release-page accent and metadata contrast refinements. */
+html[data-theme="light"] h1 .hero-x,html[data-theme="light"] h1>span{color:#a71132!important;-webkit-text-fill-color:#a71132!important}
+html[data-theme="light"] .status-action{background:#94102f!important;color:#ffffff!important;border-color:#730b24!important}
+html[data-theme="light"] .quick-item small,
+html[data-theme="light"] .pair-step-copy small,
+html[data-theme="light"] .spec small,
+html[data-theme="light"] .cpu-band h3,
+html[data-theme="light"] .network-card small,
+html[data-theme="light"] .cap small,
+html[data-theme="light"] .section-tag,
+html[data-theme="light"] .kicker{color:#145780!important}
+html[data-theme="light"] .header-tools .header-signin,
+html[data-theme="light"] .header-tools .theme-toggle,
+html[data-theme="light"] .header-tools .language-select{background:#f6faff!important;color:#112b45!important;border-color:#52718e!important}
+html[data-theme="light"] .release-footer-brand small,
+html[data-theme="light"] .release-footer-copy,
+html[data-theme="light"] .release-footer-social small{color:#294761!important}
+
+/* AERIAL X LINK glass photo-card finish — loaded by the Release Centre */
+.ax-photo-card{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(235,225,220,.25)!important;background-color:rgba(19,15,17,.56)!important;background-image:linear-gradient(125deg,rgba(10,9,12,.78),rgba(14,11,13,.62)),var(--ax-card-art)!important;background-position:center;background-size:cover;background-repeat:no-repeat;backdrop-filter:blur(15px) saturate(138%);-webkit-backdrop-filter:blur(15px) saturate(138%);box-shadow:0 18px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.14);}
+.rotation-dots{display:none!important;}
+.rotation-icon,.ax-card-icon{position:absolute!important;z-index:8!important;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(245,223,216,.38);border-radius:12px;background:rgba(20,13,15,.68);color:#fff;pointer-events:none;}
+.rotation-icon svg,.ax-card-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+button,.button,a.button,.rail-arrow,.ax-release-controls button,.cpu-filter button,.download-locked{border-radius:999px!important;}
+/* Final high-specificity pill override for every Release Centre control. */
+button,.button,a.button,.bar .header-signin,.bar .header-search,.bar .theme-toggle,.bar .language-select,.bar .status-action,.access-login a,.bar .menu-toggle,.rail-arrow,.cpu-filter button,.ax-release-controls button,.ax-login-required,.release-cookie-banner button,.release-cookie-settings button,.release-back-top,.download-locked{border-radius:999px!important;}
+
+/* Final five-step install journey: QR starts in Companion Workspace, grants stay server-gated. */
+.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px;margin-bottom:36px}
+.step.download-step{min-width:0;min-height:278px;padding:18px;border:1px solid rgba(245,225,218,.22);border-top:2px solid rgba(228,106,93,.9);border-radius:16px;background:linear-gradient(145deg,rgba(43,29,32,.72),rgba(14,12,14,.60));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.18)}
+.step.download-step:before{font-size:.86rem;letter-spacing:.12em;margin-bottom:10px}
+.step.download-step .download-visual{height:112px;min-height:112px;margin:0 0 15px;border:1px solid rgba(245,225,218,.18);border-radius:12px;overflow:hidden;background:rgba(9,8,10,.58)}
+.step.download-step .download-visual img{display:block;width:100%;height:100%;object-fit:cover;filter:none!important}
+.step.download-step>b{font-size:1rem;line-height:1.32;font-weight:850;margin-bottom:8px}
+.step.download-step>p{font-size:.82rem;line-height:1.6;color:#d7c6c0;margin:0}
+.ax-card-icon{display:none!important}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step.download-step{min-height:250px}}
+@media(max-width:680px){.steps{grid-template-columns:1fr;gap:12px}.step.download-step{min-height:0;padding:18px}.step.download-step .download-visual{height:160px;min-height:160px}}
+@media(prefers-reduced-motion:reduce){.step.download-step{transition:none!important}}
+
+/* AERIAL X LINK final 1–90 layout pass — existing pages, links and locked release gate retained. */
+.frame{width:min(1280px,calc(100% - 64px));max-width:1280px;margin-left:auto;margin-right:auto}
+.bar .brand small,.bar .brand-word small{display:none!important}
+.bar .brand{font-size:16px!important;font-weight:900!important}
+.nav,.nav a{font-size:16px!important;font-weight:850!important}
+.header-tools{gap:10px}
+.header-signin{min-height:52px!important;padding:0 18px!important;background:rgba(184,22,52,.42)!important;border-color:rgba(255,96,125,.72)!important}
+.status-panel{border-color:var(--release-glass-border)!important}
+.status-lock{display:none!important}
+.download-state{border-left:0!important;padding:18px!important}
+.download-lock{border-left:0!important}
+.pairing-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:28px 0}
+.pair-step{min-width:0;display:flex;flex-direction:column}
+.pair-step-copy{padding:28px!important}
+.pair-step-copy b{font-size:22px!important;line-height:1.28;font-weight:900!important}
+.pair-step-copy p{font-size:16px!important;line-height:1.6!important;font-weight:700!important}
+.pair-step-copy small{font-size:14px!important}
+.capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cap{min-width:0;padding:28px!important}
+.cap>small,.cap>b,.cap>p{margin-left:0!important;margin-right:0!important}
+.cap>b{display:block;font-size:22px!important;line-height:1.3;margin-top:12px}
+.cap>p{font-size:16px!important;line-height:1.6!important;font-weight:700!important}
+.cap-visual{width:100%;min-height:150px}
+.release-feature-banners{gap:28px}
+.release-feature{padding:28px!important;min-height:220px}
+.release-feature b{font-size:28px!important}
+.release-feature span{font-size:16px!important;line-height:1.6!important;font-weight:700!important}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.step.download-step{min-width:0;min-height:0;padding:28px!important;border-top:0!important}
+.step.download-step:before{padding:0;margin-bottom:12px}
+.step.download-step .download-visual{height:118px;min-height:118px;margin:0 0 16px}
+.step.download-step>b,.step.download-step>p{margin-left:0!important;margin-right:0!important}
+.step.download-step>b{font-size:20px!important;line-height:1.35}
+.step.download-step>p{font-size:16px!important;line-height:1.6!important;font-weight:700!important}
+.spec{min-width:0;min-height:56px;padding:16px!important}
+.spec strong,.meta strong{font-size:17px!important;font-weight:900!important}
+.cpu-accordion summary,.tech-details summary{min-height:56px!important;font-size:16px!important}
+.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:28px 0}
+.glass-section{margin:80px 0!important;padding:32px!important}
+.glass-section h2,.panel h2{font-size:36px!important;line-height:1.2}
+.glass-section .section-intro{font-size:16px!important}
+.release-footer-links{gap:14px!important}
+.release-footer-links a{font-size:16px!important;font-weight:850!important}
+.foot{width:min(1280px,calc(100% - 64px));max-width:1280px;margin:28px auto 18px}
+.release-footer-brand b{font-size:16px!important}
+.release-footer-social span{width:40px;height:40px}
+.rotation-icon,.ax-card-icon,.ax-step-icon,.status-lock{display:none!important}
+.release-cookie-banner{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:min(1280px,calc(100% - 64px));margin:16px auto 20px;padding:10px 16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.release-cookie-banner>div{gap:10px}
+.release-cookie-banner p{font-size:15px!important;line-height:1.5}
+.release-cookie-banner button{min-height:48px}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #ff526d!important;outline-offset:3px!important}
+html[data-theme="light"] .pair-step-copy p,html[data-theme="light"] .cap>p,html[data-theme="light"] .release-feature span,html[data-theme="light"] .step.download-step>p{color:#294964!important}
+html[data-theme="light"] .release-cookie-banner{background:rgba(247,251,255,.94)!important;color:#193650!important;border-color:rgba(40,135,200,.35)!important}
+html[data-theme="light"] .release-cookie-banner p,html[data-theme="light"] .release-cookie-banner button{color:#193650!important}
+@media(max-width:1100px){
+  .pairing-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .capabilities{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+}
+@media(max-width:850px){
+  .pairing-steps,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frame{width:calc(100% - 48px)}
+  .lower{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+}
+@media(max-width:760px){
+  .frame,.foot{width:calc(100% - 32px)}
+  .pairing-steps,.steps,.capabilities,.chase-hardware-grid,.release-feature-banners,.lower{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+  .pair-step-copy,.cap,.release-feature,.step.download-step{padding:22px!important}
+  .glass-section{margin:40px 0!important;padding:22px!important}
+  .glass-section h2,.panel h2{font-size:30px!important}
+  .step.download-step .download-visual{height:150px;min-height:150px}
+  .release-cookie-banner{width:calc(100% - 32px);margin:12px auto 16px;display:block!important}
+  .release-cookie-banner>div{margin-top:8px;display:flex;flex-wrap:wrap}
+  .release-cookie-banner button{flex:1 1 auto}
+  .foot{grid-template-columns:1fr!important;padding:18px}
+  .release-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+}
+@media(max-width:390px){
+  .frame,.foot,.release-cookie-banner{width:calc(100% - 24px)!important}
+  .pair-step-copy,.cap,.release-feature,.step.download-step{padding:18px!important}
+  .nav a{font-size:15px!important}
+}
+
+.hero .intro{font-size:17px!important;font-weight:750!important;line-height:1.6!important;max-width:720px}
+.status-row{min-height:56px;align-items:center;font-size:16px!important;font-weight:800!important}
+.status-row span,.status-row b{font-size:16px!important;font-weight:850!important}
+.status-panel .status-action{min-height:52px!important;background:rgba(184,22,52,.52)!important;border-color:rgba(255,96,125,.72)!important;font-size:16px!important;font-weight:950!important}
+.status-foot{font-size:14px!important;line-height:1.55!important}
+.release-feature-banners{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.release-feature-banners{grid-template-columns:minmax(0,1fr)}}
+
+.release-footer-brand small{display:none!important}
+.release-footer-brand{white-space:nowrap}
+
+/* Release section rail: fixed left rail on wide desktop, scrollable top tabs at smaller widths. */
+.release-sidebar{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--release-glass-border,rgba(255,255,255,.2));border-radius:16px;background:rgba(10,8,13,.84);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 18px 48px rgba(0,0,0,.28);z-index:80}
+.release-sidebar>a{display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 12px;border:1px solid transparent;border-radius:11px;color:#f5e9e7;font-size:15px;font-weight:850;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.release-sidebar>a:hover,.release-sidebar>a[aria-current="location"]{background:rgba(175,23,49,.28);border-color:rgba(255,92,119,.52);color:#fff}
+.release-sidebar>a[aria-current="location"]{box-shadow:inset 3px 0 #ee3656}
+.release-sidebar .release-sidebar-login{min-height:52px;margin-top:7px;justify-content:center;background:rgba(184,22,52,.54);border-color:rgba(255,96,125,.76);color:#fff;font-size:16px;font-weight:950}
+.release-sidebar-login img{width:20px;height:20px;object-fit:contain}
+.ax-image-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;min-height:100%;background:linear-gradient(145deg,rgba(31,23,33,.96),rgba(8,15,30,.94)),radial-gradient(ellipse at 70% 25%,rgba(226,55,83,.2),transparent 55%);color:#ff6d85;font-size:20px;font-weight:950;letter-spacing:.16em}
+@media(min-width:1600px){
+  .release-sidebar{position:fixed;left:max(12px,calc(50% - 800px));top:122px;width:148px}
+}
+@media(max-width:1599px){
+  .release-sidebar{position:sticky;top:72px;flex-direction:row;align-items:center;width:min(1280px,calc(100% - 64px));max-width:1280px;margin:12px auto;padding:8px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .release-sidebar>a{flex:0 0 auto}
+  .release-sidebar .release-sidebar-login{margin:0 0 0 auto}
+}
+@media(max-width:760px){
+  .release-sidebar{top:66px;width:calc(100% - 32px);margin:8px auto;padding:7px;gap:5px}
+  .release-sidebar>a{min-height:48px;padding:8px 11px;font-size:14px}
+  .release-sidebar .release-sidebar-login{min-height:50px;font-size:15px}
+}
+@media(max-width:390px){
+  .release-sidebar{width:calc(100% - 24px)}
+  .release-sidebar>a{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){.release-sidebar>a{transition:none!important}}
+
+/* Keep anchor headings clear of the sticky release navigation and section rail. */
+html{scroll-padding-top:110px}
+main>section[id],.glass-section[id]{scroll-margin-top:110px}
+
+/* Anchor targets land below the sticky header and responsive section tabs. */
+html{scroll-padding-top:116px;scroll-behavior:smooth}
+#top,main [id],section[id],article[id]{scroll-margin-top:116px}
+:target{scroll-margin-top:116px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* AERIAL X LINK full-cover imagery and no-gap crossfades (30 Dec 2026). */
+.release-backdrop{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#020817;pointer-events:none}
+.release-backdrop-layer{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity .65s ease}
+.release-backdrop-layer.active{opacity:1}
+.visual-rotator,.cap-visual,.download-visual,.release-feature,.chase-hardware .visual-rotator{
+ position:relative;isolation:isolate;overflow:hidden;background-size:cover;background-position:center
+}
+.ax-rotator-images{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none}
+.ax-rotator-layer{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;opacity:0;transition:opacity .65s ease}
+.ax-rotator-layer.is-active{opacity:1}
+.visual-rotator:after,.release-feature:after,.cap-visual:after,.download-visual:after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(0,4,12,.16),rgba(0,4,12,.62))
+}
+.visual-rotator>:not(.ax-rotator-images),.release-feature>:not(.ax-rotator-images),
+.cap-visual>:not(.ax-rotator-images),.download-visual>:not(.ax-rotator-images){position:relative;z-index:2}
+.release-auth-indicator{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid rgba(120,185,235,.35);border-radius:10px;background:rgba(3,13,30,.55);font-size:13px;font-weight:750;color:#f4f8ff}
+.release-auth-pulse{width:8px;height:8px;flex:none;border-radius:50%;background:#f2b94b;box-shadow:0 0 10px rgba(242,185,75,.5);animation:releaseAuthPulse 1.1s ease-in-out infinite}
+.release-auth-indicator[data-state="authenticated"] .release-auth-pulse{background:#3bd58a;box-shadow:0 0 10px rgba(59,213,138,.55);animation:none}
+.release-auth-indicator[data-state="unavailable"] .release-auth-pulse,.release-auth-indicator[data-state="unauthenticated"] .release-auth-pulse{background:#ef647b;box-shadow:0 0 10px rgba(239,100,123,.4);animation:none}
+@keyframes releaseAuthPulse{50%{opacity:.35;transform:scale(.78)}}
+.release-auth-note{margin:6px 0 0;font-size:12px;font-weight:650;color:#d2deed}
+@media(prefers-reduced-motion:reduce){.release-backdrop-layer,.ax-rotator-layer,.release-auth-pulse{transition:none!important;animation:none!important}}
+
+
+/* AERIAL X LINK full-card backgrounds — 30 Dec 2026.
+   Fill cards that were still plain glass; keep existing rotators and all content. */
+:root{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.glass-section,.glass-panel,.panel,.quick-item,.hero-side,.release,.release-window,
+.download-state,.download-lock,.validation-note,.tech-details,.release-download-card,
+.chase-model-card,.foot,.pair-step,.spec,.cpu-band,.network-card,.cap,.step.download-step,
+.chase-hardware,.chase-sync-flow article,.chase-task-grid article,.chase-privacy-grid>div{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:rgba(5,12,25,.58)!important;
+ background-image:linear-gradient(135deg,rgba(2,8,18,.86),rgba(3,12,28,.74)),var(--ax-card-photo)!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+.pairing-steps>.pair-step:nth-child(1){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.pairing-steps>.pair-step:nth-child(2){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.pairing-steps>.pair-step:nth-child(3){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.pairing-steps>.pair-step:nth-child(4){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.pairing-steps>.pair-step:nth-child(5){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.specs>.spec:nth-child(4n+1){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.specs>.spec:nth-child(4n+2){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.specs>.spec:nth-child(4n+3){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.specs>.spec:nth-child(4n){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.cpu-groups>.cpu-band:nth-child(odd),.cpu-groups>.cpu-band:nth-child(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.cpu-groups>.cpu-band:nth-child(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.network-card:nth-child(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.network-card:nth-child(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.capabilities>.cap:nth-child(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.capabilities>.cap:nth-child(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.steps>.step:nth-child(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.steps>.step:nth-child(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-hardware-grid>.chase-hardware:nth-child(1){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-hardware-grid>.chase-hardware:nth-child(2){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-hardware-grid>.chase-hardware:nth-child(3){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-sync-flow>article:nth-child(odd),.chase-task-grid>article:nth-child(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-sync-flow>article:nth-child(even),.chase-task-grid>article:nth-child(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-privacy-grid>div:nth-child(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-privacy-grid>div:nth-child(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.release-download-card{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.chase-model-card{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.foot{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.glass-section>.section-tag,.glass-panel>.section-tag{position:relative;z-index:2}
+html[data-theme="light"] .glass-section,html[data-theme="light"] .glass-panel,html[data-theme="light"] .panel,
+html[data-theme="light"] .quick-item,html[data-theme="light"] .hero-side,html[data-theme="light"] .release,
+html[data-theme="light"] .release-window,html[data-theme="light"] .download-state,html[data-theme="light"] .download-lock,
+html[data-theme="light"] .validation-note,html[data-theme="light"] .tech-details,html[data-theme="light"] .release-download-card,
+html[data-theme="light"] .chase-model-card,html[data-theme="light"] .foot,html[data-theme="light"] .pair-step,
+html[data-theme="light"] .spec,html[data-theme="light"] .cpu-band,html[data-theme="light"] .network-card,
+html[data-theme="light"] .cap,html[data-theme="light"] .step.download-step,html[data-theme="light"] .chase-hardware,
+html[data-theme="light"] .chase-sync-flow article,html[data-theme="light"] .chase-task-grid article,
+html[data-theme="light"] .chase-privacy-grid>div{
+ background-color:rgba(235,246,255,.78)!important;
+ background-image:linear-gradient(135deg,rgba(235,246,255,.88),rgba(235,246,255,.72)),var(--ax-card-photo)!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+
+
+/* Remaining Release Centre status/accordion surfaces which were plain glass. */
+.release-status-banner,.status-panel,.release-aside,.release-main,.release-step-details,
+.cpu-accordion,.download-state,.download-lock,.release-window,.release-auth-indicator{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:rgba(5,12,25,.58)!important;
+ background-image:linear-gradient(135deg,rgba(2,8,18,.86),rgba(3,12,28,.74)),url("../images/aerialx-link-release-bg.webp")!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+.release-status-banner{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.release-aside{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.release-main{--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.release-step-details:nth-of-type(odd),.cpu-accordion:nth-of-type(odd){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+.release-step-details:nth-of-type(even),.cpu-accordion:nth-of-type(even){--ax-card-photo:url("../images/aerialx-link-release-bg.webp")}
+html[data-theme="light"] .release-status-banner,html[data-theme="light"] .status-panel,
+html[data-theme="light"] .release-aside,html[data-theme="light"] .release-main,
+html[data-theme="light"] .release-step-details,html[data-theme="light"] .cpu-accordion,
+html[data-theme="light"] .download-state,html[data-theme="light"] .download-lock,
+html[data-theme="light"] .release-window,html[data-theme="light"] .release-auth-indicator{
+ background-color:rgba(235,246,255,.78)!important;
+ background-image:linear-gradient(135deg,rgba(235,246,255,.88),rgba(235,246,255,.72)),var(--ax-card-photo,url("../images/aerialx-link-release-bg.webp"))!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+
+
+/* AERIAL X LINK product lock-up and premium navy/black card treatment. */
+.ax-link-brand{gap:12px!important;align-items:center;min-height:52px}
+.ax-link-brand .mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#142944,#050b16);border:1px solid rgba(88,176,224,.58);color:#f4f8ff;font-size:22px;font-weight:950;box-shadow:inset 0 1px rgba(255,255,255,.12),0 7px 20px rgba(0,0,0,.3)}
+.ax-link-brand-copy{display:grid;gap:2px;line-height:1.05}
+.ax-link-brand-top{display:flex;align-items:center;gap:8px}
+.ax-link-brand-top strong{font-size:18px;font-weight:950;letter-spacing:.11em;color:#f4f8ff}
+.ax-link-brand-top b{display:inline-flex;align-items:center;justify-content:center;min-height:23px;padding:3px 8px;border:1px solid rgba(225,69,91,.54);border-radius:5px;background:rgba(115,18,39,.34);color:#ff9aac;font-size:13px;letter-spacing:.14em;font-weight:950}
+.ax-link-brand-copy>small{font-size:9px!important;letter-spacing:.19em!important;font-weight:850!important;color:#9db6cd!important;white-space:nowrap}
+:root{--release-glass-border:rgba(105,165,207,.27)!important}
+body{background-color:#030914!important;color:#f4f8ff}
+.bar{background:rgba(3,9,20,.96)!important;border-bottom:1px solid rgba(105,165,207,.24)!important}
+.quick-item,.release,.panel,.spec,.cpu-band,.network-card,.cap,.step,.tech-details,.download-state,.download-lock,.validation-note,.cpu-accordion,.release-window,.glass-section,.release-window{
+ background-color:rgba(4,12,25,.68)!important;
+ border-color:rgba(105,165,207,.25)!important;
+}
+.ax-static-image-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background-color:#030914!important;
+ border-color:rgba(110,174,216,.27)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)!important;
+}
+.ax-static-image-card>.ax-rotator-images{
+ position:absolute!important;inset:0!important;z-index:0!important;display:block!important;
+ overflow:hidden!important;opacity:.72!important;pointer-events:none!important;
+}
+.ax-static-image-card .ax-rotator-layer{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;filter:saturate(.78) contrast(1.04)!important;
+}
+.ax-static-image-card:after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(115deg,rgba(1,7,17,.90),rgba(3,12,27,.82) 58%,rgba(4,14,30,.68));
+}
+.ax-static-image-card>:not(.ax-rotator-images){position:relative;z-index:2}
+.release-feature:after,.visual-rotator:after,.cap-visual:after,.download-visual:after{
+ background:linear-gradient(115deg,rgba(1,7,17,.28),rgba(3,12,27,.65))!important;
+}
+.release-status-banner,.quick-item,.pair-step,.release-download-card,.release,.release-main,.release-aside,
+.panel.glass-panel,.spec,.cpu-band,.network-card,.validation-note,.chase-model-card,.chase-hardware,
+.cap,.step.download-step,.foot,.release-window,.tech-details,.cpu-accordion,
+.chase-sync-flow article,.chase-task-grid article,.chase-privacy-grid>div,.download-state,.download-lock,.hero-side{
+ background-color:rgba(3,10,23,.66)!important;
+ border-color:rgba(105,165,207,.25)!important;
+}
+html[data-theme="light"] .ax-static-image-card:after{background:linear-gradient(115deg,rgba(5,15,29,.80),rgba(5,15,29,.65))!important}
+html[data-theme="light"] .ax-link-brand-top strong{color:#f4f8ff!important}
+@media(max-width:760px){
+ .ax-link-brand-top strong{font-size:16px}
+ .ax-link-brand-copy>small{font-size:8px!important;letter-spacing:.12em!important}
+}
