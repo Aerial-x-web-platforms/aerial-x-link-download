@@ -31,5 +31,41 @@
       apply();
     });
   }
+
+  // Match the main AERIAL X press ripple, scoped to the Release Centre only.
+  // The ripple is positioned at the actual pointer location and never captures input.
+  const releaseRippleTargets = [
+    ".glass-panel", ".glass-section", ".panel", ".quick-item", ".release-window",
+    ".release-feature", ".pair-step", ".cap", ".step.download-step",
+    ".release-photo-grid figure", ".release-video", ".release-sidebar > a",
+    "button", "a.button", ".button-red", ".primary-cta"
+  ].join(",");
+
+  const releaseMotionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+
+  if (!releaseMotionQuery || !releaseMotionQuery.matches) {
+    document.addEventListener("pointerdown", event => {
+      if (event.button !== undefined && event.button !== 0) return;
+      const origin = event.target;
+      if (!origin || typeof origin.closest !== "function") return;
+      const target = origin.closest(releaseRippleTargets);
+      if (!target || target.matches("input,select,textarea,[disabled],[aria-disabled='true']")) return;
+
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const ripple = document.createElement("span");
+      ripple.className = "release-ripple";
+      ripple.setAttribute("aria-hidden", "true");
+      ripple.style.left = (event.clientX - rect.left) + "px";
+      ripple.style.top = (event.clientY - rect.top) + "px";
+      target.classList.add("release-ripple-host");
+      target.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 820);
+    }, {passive:true});
+  }
+
   document.documentElement.dataset.axReleaseVisuals = "ready";
 })();

@@ -76,6 +76,8 @@
     if(card.closest(".footer,.site-footer,.cookie-banner,#cookie-banner"))return false;
     return true;
   });
+  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer=matchMedia("(hover:hover) and (pointer:fine)").matches;
   const states=[];
   cards.forEach((card,index)=>{
     if(card.dataset.axCardBackgroundsReady==="1")return;
@@ -90,10 +92,32 @@
       layer.style.backgroundPosition=(46+(seed%7)*2)+"% "+(42+(seed%9)*2)+"%";
       stack.appendChild(layer);layers.push(layer);
     }
-    card.querySelectorAll(":scope > .rotation-stack,:scope > .ax-rotator-images,:scope > .ax-card-background-stack,:scope > .ax-card-background-shade").forEach((n)=>n.remove());
+    card.querySelectorAll(":scope > .rotation-stack,:scope > .ax-rotator-images,:scope > .ax-card-background-stack,:scope > .ax-card-background-shade,:scope > .release-card-glow").forEach((n)=>n.remove());
     card.prepend(shade);card.prepend(stack);card.classList.add("ax-card-background-host");
     card.dataset.axCardBackgrounds=layers.map((l)=>l.dataset.axBackgroundKey).join("|");
     card.dataset.axCardBackgroundsReady="1";ripple(card);
+    if(finePointer&&!reducedMotion){
+      const glow=document.createElement("span");
+      glow.className="release-card-glow";
+      glow.setAttribute("aria-hidden","true");
+      card.appendChild(glow);
+      card.addEventListener("pointermove",(event)=>{
+        const rect=card.getBoundingClientRect();
+        if(!rect.width||!rect.height)return;
+        const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+        const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+        card.style.setProperty("--release-pointer-x",(x*100).toFixed(1)+"%");
+        card.style.setProperty("--release-pointer-y",(y*100).toFixed(1)+"%");
+        card.style.setProperty("--release-tilt-x",((0.5-y)*3.5).toFixed(2)+"deg");
+        card.style.setProperty("--release-tilt-y",((x-0.5)*3.5).toFixed(2)+"deg");
+        card.classList.add("release-pointer-active","release-tilt-active");
+      },{passive:true});
+      card.addEventListener("pointerleave",()=>{
+        card.classList.remove("release-pointer-active","release-tilt-active");
+        card.style.setProperty("--release-tilt-x","0deg");
+        card.style.setProperty("--release-tilt-y","0deg");
+      },{passive:true});
+    }
     const state={card,layers,index:0,visible:false,hover:false};
     card.addEventListener("mouseenter",()=>state.hover=true,{passive:true});
     card.addEventListener("mouseleave",()=>state.hover=false,{passive:true});
