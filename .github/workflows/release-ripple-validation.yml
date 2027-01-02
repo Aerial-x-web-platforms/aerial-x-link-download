@@ -7,6 +7,7 @@ on:
       - "site/index.html"
       - "site/assets/css/aerialx-glass-theme.css"
       - "site/assets/js/release-visuals.js"
+      - "site/assets/js/release-card-backgrounds.js"
       - ".github/workflows/release-ripple-validation.yml"
 
 permissions:
@@ -31,6 +32,7 @@ jobs:
           const assert = require("node:assert/strict");
           const html = fs.readFileSync("site/index.html", "utf8");
           const js = fs.readFileSync("site/assets/js/release-visuals.js", "utf8");
+          const cardJs = fs.readFileSync("site/assets/js/release-card-backgrounds.js", "utf8");
           const css = fs.readFileSync("site/assets/css/aerialx-glass-theme.css", "utf8");
           const pages = fs.readFileSync(".github/workflows/pages.yml", "utf8");
           assert.ok(html.includes('href="assets/css/aerialx-glass-theme.css"'), "Release Centre ripple stylesheet must be loaded");
@@ -41,6 +43,10 @@ jobs:
           assert.ok(css.includes(".release-ripple-host") && css.includes(".release-ripple::after"), "ripple ring and echo styling missing");
           assert.ok(css.includes("@keyframes release-water-ripple") && css.includes("@keyframes release-water-echo"), "ripple animations missing");
           assert.ok(css.includes("@media(prefers-reduced-motion:reduce)"), "reduced-motion CSS fallback missing");
+          assert.ok(cardJs.includes("for(let slot=0;slot<3;slot++)"), "three-image card background setup missing");
+          assert.ok(cardJs.includes("},4000);"), "four-second card image rotation missing");
+          assert.ok(cardJs.includes("release-card-glow") && cardJs.includes("release-tilt-active"), "card glow/tilt effect missing");
+          assert.ok(css.includes(".release-card-glow") && css.includes(".release-tilt-active:hover"), "card glow/tilt styling missing");
           assert.match(pages, /branches:\s*\[main\]/, "Pages deployment must remain restricted to main");
           console.log("Release Centre ripple contract passed; Pages deployment remains main-only.");
           NODE
